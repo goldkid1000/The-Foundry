@@ -1096,5 +1096,131 @@
   "description": "Grind Hard Squad's Inaros build after the Old Peace update: Roar-subsume tank build plus a Wrathful Advance melee variant, Arcane Grace/Persistence, Scarab Shell status immunity. (Upload ~Nov 10, 2026.)",
   "item": "Inaros",
   "type": "build"
+ },
+ {
+  "id": "ZtEyCjFgcKE",
+  "title": "The FASTEST Way To Farm Kuva In Warframe 2026",
+  "channel": "Gaz TTV",
+  "category": "Farming",
+  "description": "Gaz TTV's Kuva farm guide — arbitration strategies (Ogris/Akarius spam, Boar Prime Incarnon, Kuva Kohm), 100k Kuva in 30 minutes, team comps and which arbitrations to run. (Upload ~Oct 29, 2026.)",
+  "item": "Kuva",
+  "type": "farm"
+ },
+ {
+  "id": "-cCPKZIev_Y",
+  "title": "You're Wasting TONS of Kuva in Warframe (Here's How to Get It And Use It)",
+  "channel": "SerLorinGaming",
+  "category": "Farming",
+  "description": "SerLorinGaming's complete Kuva guide — best farming methods (Siphons, Floods, Survival, Disruption, The Icebind), weekly vendors, Riven cycling, Trait Locking and Riven Splicing. (Upload Nov 11, 2026.)",
+  "item": "Kuva",
+  "type": "farm"
+ },
+ {
+  "id": "Vaf6sZ9kEIk",
+  "title": "Warframe just made Uriel EVEN STRONGER!...",
+  "channel": "MHBlacky",
+  "category": "Builds",
+  "description": "MHBlacky's updated endgame Uriel guide — new Augment breakdown, Roar/Nourish/Infinite Heat builds, Helminth, Archon Shards, Arcanes and companion build. (Upload ~Nov 10, 2026.)",
+  "item": "Uriel",
+  "type": "build"
+ },
+ {
+  "id": "O3bdQnnZib4",
+  "title": "The Most INSANE Build I Have EVER Made! Cyte-09 Level Cap Viable Build 2026!",
+  "channel": "Psiion",
+  "category": "Builds",
+  "description": "Psiion's Cyte-09 level-cap build \u2014 abilities, Archon Shards, main build, Kuva Zarr, Grimoire, Prisma Obex, companion and level-cap gameplay showcase.",
+  "item": "Cyte-09",
+  "type": "build"
+ },
+ {
+  "id": "qPeqEllVV8M",
+  "title": "Warframe Tau Final Devstream Friday! Warframe Weekly Reset November 22 - 29",
+  "channel": "Pupskar",
+  "category": "Farming",
+  "description": "Pupskar's weekly reset roundup for Nov 22 \u2013 29, 2026 \u2014 Tau Part Two Devstream #199 this Friday (Nov 27, 2 PM ET), regular weeklies, Black Friday sales. (Upload ~Nov 21, 2026.)",
+  "item": "Weekly Reset",
+  "type": "guide"
+ },
+ {
+  "id": "Mfldx8DBROw",
+  "title": "Get Your Ash Build TAU READY - [Warframe]",
+  "channel": "KeesieOilcorner",
+  "category": "Builds",
+  "description": "KeesieOilcorner's updated Ash Prime Void Cascade build \u2014 Obex Incarnon AoE finishers with Teleport + Savage Silence, Archon Shards, full build + level-cap gameplay showcase. (Upload ~Nov 12, 2026.)",
+  "item": "Ash Prime",
+  "type": "build"
+ },
+ {
+  "id": "JQmPYDfyyCk",
+  "title": "Levelcap Grendel Is Actually A Thing Now - [Warframe]",
+  "channel": "KeesieOilcorner",
+  "category": "Builds",
+  "description": "KeesieOilcorner's Grendel level-cap build \u2014 Regurgitate now scales off enemy max health after the recent buffs, full build + level-cap gameplay showcase. (Upload ~Nov 15, 2026.)",
+  "item": "Grendel",
+  "type": "build"
+ },
+ {
+  "id": "3TJAWNFoSag",
+  "title": "Returning to Warframe for Tau? Do This Before It Drops!",
+  "channel": "Tactical Potato",
+  "category": "Beginner",
+  "description": "Tactical Potato's returning-player Tau prep guide \u2014 quests to finish before December, Tau Steel Path requirements, damage/IPS changes, Operator/amps, Archon Shards, and what NOT to waste time farming yet. (Upload Nov 15, 2026.)",
+  "item": "Tau Prep",
+  "type": "guide"
+ },
+ {
+  "id": "wAJ5phjI_xc",
+  "title": "The BIGGEST Tau Reveals Yet! Brysko, Fornax, New Damage Types & Permanent Primes - Warframes Dev 198",
+  "channel": "Tactical Potato",
+  "category": "Beginner",
+  "description": "Tactical Potato's Devstream 198 recap \u2014 Brysko's full kit, Fornax hubs, Perita, new damage types, Tau Steel Path, and 10 vaulted Prime sets becoming permanently farmable. (Upload Oct 30, 2026.)",
+  "item": "Devstream 198",
+  "type": "event"
+ },
+ {
+  "id": "Byuky-ZWkUk",
+  "title": "WARFRAME | SECURA PENTA NAPALM GRENADE BUILD GUIDE! 2026 BUILD",
+  "channel": "Rainollon",
+  "category": "Builds",
+  "description": "Rainollon's Secura Penta Napalm Grenade build guide \u2014 mods and Arcane, how the augment works, plus a Steel Path mission demo. (Upload ~Nov 18, 2026.)",
+  "item": "Secura Penta",
+  "type": "build"
+ },
+ {
+  "id": "DxYyL6E58Ck",
+  "title": "WARFRAME | ASTILLA PRIME COMPRESSION BUILD GUIDE! 2026 BUILD",
+  "channel": "Rainollon",
+  "category": "Builds",
+  "description": "Rainollon's Astilla Prime Compression build guide \u2014 mods and Arcane, how it works, plus a Steel Path mission demo. (Upload ~Nov 12, 2026.)",
+  "item": "Astilla Prime",
+  "type": "build"
+ },
+ {
+  "id": "a40873p1iKk",
+  "title": "THIS Warframe \"Beginner Weapon\" DESTROYS ENDGAME!",
+  "channel": "MHBlacky",
+  "category": "Builds",
+  "description": "MHBlacky's Aeolak guide \u2014 a beginner build plus multiple Steel Path builds (all-round, headshot crit, AoE blast nuke, max damage) for the Beginner Weapons Pack rifle that dominates endgame. (Upload ~Nov 20, 2026.)",
+  "item": "Aeolak",
+  "type": "build"
+ },
+ {
+  "id": "pW8U-cGIPCk",
+  "title": "Top 10 BEST Secondaries in Warframe (2026)",
+  "channel": "iFlynn",
+  "category": "Builds",
+  "description": "iFlynn's top 10 secondaries of 2026 \u2014 Laetum, Dual Toxocyst, Furis Incarnon, Epitaph Prime, Prisma Angstrum, Akarius Prime, Kuva Nukor, Ocucor, Sicarus Prime and Ballistica Prime \u2014 with how to get each one and the build he'd run, plus Overframe links. (Upload ~Nov 23, 2026.)",
+  "item": "",
+  "type": "build"
+ },
+ {
+  "id": "L-E9rSguG9s",
+  "title": "You Can ACTUALLY GET MORE PLATINUM From This MISSION \u2013 Here's How | Warframe 2026",
+  "channel": "Grind Hard Squad",
+  "category": "Trading",
+  "description": "Follow-up to the Tayana Pass platinum farm guide: where to sell Arcane Steadfast (warframe.market \u2014 not Maroo's Bazaar or trade chat), how long 200 platinum takes (~25 min per 2 Arcanes), and the extra crystal-fragment benefits of Steel Path Mirror Defense. (Upload ~Nov 13, 2026.)",
+  "item": "Arcane Steadfast",
+  "type": "farm"
  }
 ]

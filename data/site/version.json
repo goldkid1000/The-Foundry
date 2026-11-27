@@ -1,11 +1,20 @@
 {
- "notes": [
-  "🏆 Warframe is nominated for Best Community Support at The Game Awards 2026! Vote for Warframe at thegameawards.com/categories/best-community-support — announced Nov 17.",
-  "🎬 3 NEW VIDEOS: Pupskar — “Taubound Ends Tuesday! Warframe Weekly Reset November 15 - 22” (~Nov 15) — weekly reset roundup; Grind Hard Squad — Vauban rework build (Vortex + Pyrochnics nuke) and Inaros build saved by the Old Peace update. Video library now at 122 total.",
-  "🛒 Black Friday Sale live Nov 16–30: up to 50% off select packs & bundles; featured TennoGen 50% off. 📺 Devstream #199: Tau Part Two — Fri Nov 27, 2 PM ET; Baro Ki'Teer returns Nov 27–29 (Strata Relay).",
-  "No new hotfix since Hotfix 44.1.4 + 44.1.4.1."
- ],
+ "version": "2.24.34",
+ "updated": "2026-11-27",
  "notify": false,
- "updated": "2026-11-17",
- "version": "2.24.23"
+ "notes": [
+  "🎬 3 NEW VIDEOS: Gaz TTV — “The FASTEST Way To Farm Kuva In Warframe 2026” (~Oct 29) — arbitration Kuva farm guide: Ogris/Akarius spam, Boar Prime Incarnon, 100k Kuva in 30 minutes; SerLorinGaming — “You're Wasting TONS of Kuva in Warframe” (Nov 11) — complete Kuva guide: farming methods, weekly vendors, Riven cycling & Splicing; MHBlacky — “Warframe just made Uriel EVEN STRONGER!...” (~Nov 10) — updated endgame Uriel builds with the new Augment. Video library now at 125 total.",
+  "🎬 1 NEW VIDEO: Psiion — “The Most INSANE Build I Have EVER Made! Cyte-09 Level Cap Viable Build 2026!” (~Nov 11) — Cyte-09 level-cap build: abilities, Archon Shards, Kuva Zarr, Grimoire, Prisma Obex and level-cap gameplay showcase. Video library now at 126 total.",
+  "🎬 1 NEW VIDEO: Pupskar — “Warframe Tau Final Devstream Friday! Warframe Weekly Reset November 22 - 29” (~Nov 21) — weekly reset roundup: Tau Part Two Devstream #199, regular weeklies, Black Friday sales. Video library now at 127 total.",
+  "🎬 2 NEW VIDEOS: KeesieOilcorner — “Get Your Ash Build TAU READY” (~Nov 12) — Ash Prime Void Cascade build with Obex Incarnon AoE finishers, Teleport + Savage Silence; “Levelcap Grendel Is Actually A Thing Now” (~Nov 15) — Grendel level-cap build, Regurgitate scaling off enemy max health. Video library now at 129 total.",
+  "🎬 2 NEW VIDEOS: Tactical Potato — “Returning to Warframe for Tau? Do This Before It Drops!” (Nov 15) — returning-player Tau prep guide: quests, Steel Path requirements, damage/IPS changes, Operator/amps, Archon Shards; “The BIGGEST Tau Reveals Yet! Brysko, Fornax, New Damage Types & Permanent Primes” (Oct 30) — Devstream 198 recap. Video library now at 131 total.",
+  "🎬 2 NEW VIDEOS: Rainollon — “SECURA PENTA NAPALM GRENADE BUILD GUIDE! 2026 BUILD” (~Nov 18) — Napalm Grenade augment build, mods/Arcane, Steel Path demo; “ASTILLA PRIME COMPRESSION BUILD GUIDE! 2026 BUILD” (~Nov 12) — Compression build, mods/Arcane, Steel Path demo. Video library now at 133 total.",
+  "🎬 1 NEW VIDEO: MHBlacky — “THIS Warframe “Beginner Weapon” DESTROYS ENDGAME!” (~Nov 20) — Aeolak beginner build + multiple Steel Path builds for the Beginner Weapons Pack rifle that dominates endgame. Video library now at 134 total.",
+  "🎬 1 NEW VIDEO: iFlynn — “Top 10 BEST Secondaries in Warframe (2026)” (~Nov 23) — his 10 most-used secondaries of the year (Laetum, Dual Toxocyst, Furis Incarnon, Epitaph Prime, Prisma Angstrum, Akarius Prime, Kuva Nukor, Ocucor, Sicarus Prime, Ballistica Prime) with how to get each and the build he'd run, plus Overframe links. Video library now at 135 total.",
+  "🎬 1 NEW VIDEO: Grind Hard Squad — “You Can ACTUALLY GET MORE PLATINUM From This MISSION – Here's How | Warframe 2026” (~Nov 13) — follow-up to the Tayana Pass platinum farm guide: sell Arcane Steadfast on warframe.market (not Maroo's Bazaar), ~25 min per 2 Arcanes toward 200 platinum, plus the extra crystal benefits of Steel Path Mirror Defense. Video library now at 136 total.",
+  "📰 DE confirms Tau Steel Path: having Steel Path UNLOCKED in the Origin System is enough to play Steel Path on Tau — no full clear needed. Plus IPS mod buffs, Operator/Drifter Look Links, and optional Voruna wolf attachments coming with Tau (announced Nov 12).",
+  "🎰 Casino Night on Tau community contest is live — submit a film-noir Captura or illustration by Fri Dec 4 for a shot at Prime Access, the Tau Complete Collection, and more.",
+  "📺 Devstream #199: Tau Part Two — Fri Nov 27, 2 PM ET (Omni Forma Twitch Drop); Baro Ki'Teer returns Nov 27–29. 🛒 Black Friday Sale live through Nov 30.",
+  "No new hotfix since Hotfix 44.1.4 + 44.1.4.1 — hotfixing stays paused until Tau in December."
+ ]
 }
