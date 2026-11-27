@@ -100,9 +100,14 @@
     html += '</div>';
 
     // fissures
-    if (d.fissures && d.fissures.length) {
+    // filter out expired fissures (v2.24.35: an expired fissure lingered between
+    // the 60s refreshes, its countdown stuck on 'updating…')
+    var activeFissures = (d.fissures || []).filter(function (f) {
+      return !f.expiry || new Date(f.expiry).getTime() > Date.now();
+    });
+    if (activeFissures.length) {
       html += '<h2>Active Void Fissures</h2><div class="item-list">';
-      d.fissures.slice(0, 24).forEach(function (f) {
+      activeFissures.slice(0, 24).forEach(function (f) {
         html += '<div class="list-item"><h3>' + esc(f.tier + ' — ' + f.missionType) + ' <span class="muted">(' + esc(f.node) + ')</span></h3>' +
           '<p class="muted small">vs ' + esc(f.enemy) + ' · ⏱ ' + liveCd(f.expiry) +
           (f.isStorm ? ' · <b>Railjack</b>' : '') + (f.isHard ? ' · <b>Steel Path</b>' : '') + '</p></div>';
@@ -113,7 +118,9 @@
     // sortie / archon hunt
     if (d.sortie && d.sortie.boss) {
       html += '<h2>Sortie — ' + esc(d.sortie.boss) + '</h2><div class="detail-box">';
-      (d.sortie.missions || []).forEach(function (m) {
+      /* v2.24.35: the API serves Sortie stages under `variants` — `missions` is
+         always empty now, which left the Sortie box blank. Fall back to missions. */
+      (d.sortie.variants || d.sortie.missions || []).forEach(function (m) {
         html += '<div class="mod-row"><div><b>' + esc(m.missionType) + '</b> <span class="muted">(' + esc(m.node) + ')</span></div>' +
           '<div class="muted">' + esc(m.modifier) + '</div></div>';
       });

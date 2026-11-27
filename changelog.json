@@ -1,5 +1,20 @@
 [
  {
+  "version": "2.24.35",
+  "date": "2026-11-27",
+  "notify": false,
+  "notes": [
+   "🔧 LIVE PAGE FIX: Sortie stages now display — the API serves them under `variants` (the page read the empty `missions` list, so the Sortie box was blank). Expired Void Fissures are now filtered out instead of sticking on 'updating…'.",
+   "📰 WARFRAME: TAU — DECEMBER 9: Devstream #199 confirms the date. New star system: Fornax (ring-city social hub, Racket + Mayhem modes, Portau card game at the Lastbloom Lounge) and Perita (desert, sandstorm Survival, Convoy Defense, Old Technology Assassination). New Warframe Brysko (voiced by Matt Mercer, hound Laika), new damage types Rend / Marrow / Bind, weapons Vondar (shotgun) + Dabormu (tonfas). ~2-hour cinematic quest; 12 missions, 2 factions. Tau Steel Path needs only Steel Path UNLOCKED in the Origin System.",
+   "📰 KULLERVO PRIME — DECEMBER 9: Kullervo Prime Access launches with Tau: Kullervo Prime + Rauta Prime shotgun + Vitrica Prime heavy blade, Kotinos Prime Armor Set, Laenta Prime Syandana, 90-day Affinity + Resource Boosters.",
+   "📰 TENNOCON 2027: returns to London, Ontario, July 16–17, 2027. Tickets on sale Feb 10, 2027 at 2 PM ET via Eventbrite — GA $50 CAD, GA + Floor $75 CAD, VIP $150 CAD, Legendary $1,000 CAD (2 only). Every ticket includes the 2027 TennoCon Digital Pack; Day 0 early access Thu July 15.",
+   "📰 THE GAME AWARDS — DEC 10: Warframe nominated for Best Community Support — voting open. Watch 30 min on Twitch with a linked account for a free Caliban + Warframe Slot; in-game Caliban-part Alerts run Dec 11–18.",
+   "🎰 Casino Night on Tau community contest — submit a film-noir Captura or illustration by Fri Dec 4 for a shot at Prime Access, the Tau Complete Collection, and more.",
+   "🛒 Black Friday Sale live through Nov 30; Baro Ki'Teer Nov 27–29. Prime Resurgence now Sevagoth/Hydroid through Dec 17; Movember ends Nov 30.",
+   "No new hotfix since Hotfix 44.1.4 + 44.1.4.1 — hotfixing stays paused until Tau in December."
+  ]
+ },
+ {
   "version": "2.24.34",
   "date": "2026-11-27",
   "notify": false,

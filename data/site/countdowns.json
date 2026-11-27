@@ -1,26 +1,26 @@
 [
  {
-  "name": "Devstream #199: Tau Part Two",
-  "date": "2026-11-27T14:00:00-05:00",
+  "date": "2026-12-09T14:00:00-05:00",
+  "description": "Tau arrives Dec 9 — new star system (Fornax + Perita), Brysko, Kullervo Prime Access, new damage types Rend/Marrow/Bind. Exact launch time TBA; 2 PM ET shown as a placeholder — watch warframe.com. Source: warframe.com/tau + Devstream #199.",
   "kind": "launch",
-  "description": "Second Tau showcase devstream, Fri Nov 27 at 2 PM ET on twitch.tv/warframe. Game modes, Portau, Lastbloom Lounge, next Prime reveal. Source: warframe.com."
+  "name": "Warframe: Tau launches"
  },
  {
-  "date": "2026-10-30T14:00:00-04:00",
-  "description": "First Tau showcase devstream, Fri Oct 30 at 2 PM ET on twitch.tv/warframe. Watch start to finish for a Tauforged Archon Shard Grab Bag Twitch drop. Source: warframe.com.",
+  "date": "2026-12-10T19:30:00-05:00",
+  "description": "Show starts 7:30 PM ET Dec 10. Watch 30 min on Twitch with a linked Warframe account for a free Caliban + Warframe Slot; in-game Caliban-part Alerts Dec 11–18. Warframe nominated for Best Community Support. Source: warframe.com.",
   "kind": "launch",
-  "name": "Devstream #198: Tau Part One"
+  "name": "The Game Awards 2026 — free Caliban drop"
  },
  {
-  "name": "Nights of Naberus ends",
-  "date": "2026-11-02T16:00:00.000Z",
-  "kind": "ends",
-  "description": "Daughter's seasonal shop in the Necralisk + Hallowed Nightmares Tactical Alert (Jack O'Naut). Ends Mon Nov 2, 11 AM ET. Source: warframe.com."
+  "date": "2027-02-10T14:00:00-05:00",
+  "description": "Tickets via Eventbrite, Feb 10 at 2 PM ET. GA $50 CAD, GA + Floor $75 CAD, VIP $150 CAD, Legendary $1,000 CAD (2 only). TennoCon July 16–17, 2027, London, Ontario. Source: warframe.com.",
+  "kind": "launch",
+  "name": "TennoCon 2027 tickets on sale"
  },
  {
-  "name": "Baro Ki'Teer returns",
   "date": "2026-11-27T14:00:00.000Z",
+  "description": "Baro Ki'Teer at Strata Relay, Earth. Fri Nov 27, 9 AM ET -> Sun Nov 29, 9 AM ET. Source: warframestat.us voidTrader.",
   "kind": "launch",
-  "description": "Baro Ki'Teer at Strata Relay, Earth. Fri Nov 27, 9 AM ET -> Sun Nov 29, 9 AM ET. Source: warframestat.us voidTrader."
+  "name": "Baro Ki'Teer returns"
  }
 ]
