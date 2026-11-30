@@ -1,8 +1,11 @@
 {
- "version": "2.24.35",
- "updated": "2026-11-27",
+ "version": "2.24.38",
+ "updated": "2026-11-30",
  "notify": false,
  "notes": [
+  "🎬 2 NEW VIDEOS: Pupsker — “6 FLYING WARFRAMES To Make Life Easy! Tau Fornax Inbound!” (flying-frame builds for Fornax); Oreo_TheMainQuest — “Warframe Tau Is Way Bigger Than I Expected” (full Tau breakdown + pre-Tau checklist). Video library now at 143 total.",
+  "🎬 4 NEW VIDEOS: Tactical Potato — Devstream 199 recap (134K views) + “Warframe Is Changing How We Build Our Weapons!” (Tau damage/IPS build changes); Brozime — Devstream 199 breakdown; Pupsker — Tau update page free-loot walkthrough (Portau, free Caliban). Video library now at 141 total.",
+  "🎬 1 NEW VIDEO: Pupsker — “TAU RELEASE DATE! Kullervo Prime Trailer! Devstream 199 Overview” (Nov 27) — full Devstream #199 recap: Tau Dec 9, Kullervo Prime, Loki Heirloom, new augments, Tau damage types Bind/Marrow/Rend, Fornax Spy + Racket gameplay, Portau, Nightwalk. Video library now at 137 total.",
   "🔧 LIVE PAGE FIX: Sortie stages now display — the API serves them under `variants` (the page read the empty `missions` list, so the Sortie box was blank). Expired Void Fissures are now filtered out instead of sticking on 'updating…'.",
   "📰 WARFRAME: TAU — DECEMBER 9: Devstream #199 confirms the date. New star system: Fornax (ring-city social hub, Racket + Mayhem modes, Portau card game at the Lastbloom Lounge) and Perita (desert, sandstorm Survival, Convoy Defense, Old Technology Assassination). New Warframe Brysko (voiced by Matt Mercer, hound Laika), new damage types Rend / Marrow / Bind, weapons Vondar (shotgun) + Dabormu (tonfas). ~2-hour cinematic quest; 12 missions, 2 factions. Tau Steel Path needs only Steel Path UNLOCKED in the Origin System.",
   "📰 KULLERVO PRIME — DECEMBER 9: Kullervo Prime Access launches with Tau: Kullervo Prime + Rauta Prime shotgun + Vitrica Prime heavy blade, Kotinos Prime Armor Set, Laenta Prime Syandana, 90-day Affinity + Resource Boosters.",
