@@ -1,8 +1,9 @@
 {
- "version": "2.24.39",
- "updated": "2026-11-30",
- "notify": false,
+ "version": "2.24.40",
+ "updated": "2026-12-01",
+ "notify": true,
  "notes": [
+  "🔧 MODS PAGE FIX: removed 19 placeholder “set mod” cards that showed as real mods (only “See in-game Codex” as the effect) — the real set mods were already listed separately; Mods count now 1,737. Mods search with no matches now shows a message instead of a blank list. What's New dialog backfilled to v2.24.38/v2.24.39 (it had stopped at v2.24.35).",
   "🎬 2 NEW VIDEOS: Tactical Potato — “One of Warframe's Best Secondaries Is Back! Don't Miss It!” (Epitaph Prime primer + charged-shot builds, Aya farm) + “These Two Prime Monsters Are HERE!” (Sevagoth Prime + Hydroid Prime Resurgence guide, beginner mod setup). Video library now at 147 total.",
   "📰 DEVSTREAM 199 — FULL RECAP LIVE: the official written recap is out (warframe.com/news/devstream-199-overview) — Tau Dec 9, Fornax + Perita gameplay, Kullervo Prime trailer, Loki Heirloom 2027, new Tau damage mods + 4 augments.",
   "📰 TWITCH DROPS — NOV 30–DEC 5: the new Community Stream & Twitch Drop schedule is out — creator streams all week with drops; check the forum schedule before you watch.",

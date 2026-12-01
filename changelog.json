@@ -1,5 +1,34 @@
 [
  {
+  "version": "2.24.40",
+  "date": "2026-12-01",
+  "notify": true,
+  "notes": [
+   "🔧 MODS PAGE FIX: removed 19 placeholder “set mod” cards (Amarsetmod, Umbrasetmod, …) that showed as ordinary mods with only “See in-game Codex” as the effect — the real set mods (Amar's Anguish, Augur Accord, Gladiator Might, …) were already listed separately. Mods count now 1,737.",
+   "🔧 MODS SEARCH: a search with no matches now shows a “No mods match” message instead of a blank list.",
+   "📰 CHANGELOG BACKFILL: What's New now lists v2.24.38 (7 new videos) and v2.24.39 (4 new videos + Players' Voice nomination + Devstream 199 full recap + Twitch drops schedule) — the dialog had stopped at v2.24.35."
+  ]
+ },
+ {
+  "version": "2.24.39",
+  "date": "2026-11-30",
+  "notify": false,
+  "notes": [
+   "🎬 4 NEW VIDEOS: Pupsker — “Warframe Tau Next Week | Free Loot now! Warframe Weekly Reset November 29 - December 6”; Rainollon — “RATTLEGUTS PRIMARY AND SECONDARY BUILD GUIDE! 2026”; Tactical Potato — “One of Warframe's Best Secondaries Is Back! Don't Miss It!” (Epitaph Prime) + “These Two Prime Monsters Are HERE!” (Sevagoth Prime + Hydroid Prime Resurgence). Video library now at 147 total.",
+   "📰 DEVSTREAM 199 — FULL RECAP LIVE: the official written recap is out (warframe.com/news/devstream-199-overview) — Tau Dec 9, Fornax + Perita gameplay, Kullervo Prime trailer, Loki Heirloom 2027, new Tau damage mods + 4 augments.",
+   "📰 THE GAME AWARDS — PLAYERS' VOICE: Warframe is also nominated for the fan-voted Players' Voice award (in addition to Best Community Support) — voting open now at thegameawards.com. Watch Dec 10 for the free Caliban Twitch drop.",
+   "📰 TWITCH DROPS — NOV 30–DEC 5: the new Community Stream & Twitch Drop schedule is out — creator streams all week with drops; check the forum schedule before you watch."
+  ]
+ },
+ {
+  "version": "2.24.38",
+  "date": "2026-11-30",
+  "notify": false,
+  "notes": [
+   "🎬 7 NEW VIDEOS: Pupsker — “TAU RELEASE DATE! Kullervo Prime Trailer! Devstream 199 Overview” + “FREE LOOT! Tau Update Page Unlocks! Tau Damage Expansion” + “6 FLYING WARFRAMES To Make Life Easy! Tau Fornax Inbound!”; Tactical Potato — Devstream 199 overview + “Warframe Is Changing How We Build Our Weapons!”; Brozime — Devstream 199 breakdown; Oreo_TheMainQuest — “Warframe Tau Is Way Bigger Than I Expected”. Video library now at 143 total."
+  ]
+ },
+ {
   "version": "2.24.35",
   "date": "2026-11-27",
   "notify": false,
