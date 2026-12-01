@@ -1285,5 +1285,41 @@
   "description": "The Main Quest's full Tau breakdown (upload Nov 29, 2026) — Brysko's full kit, Kullervo Prime, every new mission type on Perita and Fornax, the new damage types, augments, Tau Steel Path, and a pre-Tau checklist.",
   "item": "Tau prep",
   "type": "event"
+ },
+ {
+  "id": "7UE9ZoiZIH4",
+  "title": "Warframe Tau Next Week | Free Loot now! Warframe Weekly Reset November 29 - December 6",
+  "channel": "Pupsker",
+  "category": "Farming",
+  "description": "Pupsker's weekly reset roundup for Nov 29 – Dec 6, 2026 — Tau launches next week (Dec 9), free loot available now, Torid Incarnon week in the Steel Path Circuit. (Upload Nov 29, 2026.)",
+  "item": "Weekly Reset",
+  "type": "guide"
+ },
+ {
+  "id": "tv1LXF8Jrjw",
+  "title": "WARFRAME | RATTLEGUTS PRIMARY AND SECONDARY BUILD GUIDE! 2026 BUILD",
+  "channel": "Rainollon",
+  "category": "Builds",
+  "description": "Rainollon's Rattleguts primary and secondary build guide — parts, build mods/arcanes for both variants, plus a Steel Path mission run for each. (Upload Oct 31, 2026 — at the 30-day window edge; staged Nov 3, verified real.)",
+  "item": "Rattleguts",
+  "type": "guide"
+ },
+ {
+  "id": "TJEJkj--zGQ",
+  "title": "One of Warframe's Best Secondaries Is Back! Don't Miss It!",
+  "channel": "Tactical Potato",
+  "category": "Builds",
+  "description": "Tactical Potato's Epitaph Prime guide — what makes it a top status primer, two builds (primer + charged-shot damage), and how to farm it through Prime Resurgence with Aya. (Upload ~Nov 25-26, 2026.)",
+  "item": "Epitaph Prime",
+  "type": "guide"
+ },
+ {
+  "id": "BmgxVX2B-P8",
+  "title": "These Two Prime Monsters Are HERE! (Everything You Need)",
+  "channel": "Tactical Potato",
+  "category": "Beginner",
+  "description": "Tactical Potato's Sevagoth Prime + Hydroid Prime Resurgence guide — both frames, Epitaph & Nautilus Prime, beginner mod setup, Aya farming, and what to get first. (Upload ~Nov 25-26, 2026.)",
+  "item": "Sevagoth Prime",
+  "type": "guide"
  }
 ]

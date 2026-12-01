@@ -15,7 +15,7 @@
 //    always try the network first; Cache Storage is only the offline
 //    fallback. The cache is named per-release (foundry-v<version>) so every
 //    release inherently invalidates the previous app cache.
-var CACHE_NAME = 'foundry-v2.24.38';
+var CACHE_NAME = 'foundry-v2.24.39';
 
 self.addEventListener('install', function (e) {
   self.skipWaiting();
