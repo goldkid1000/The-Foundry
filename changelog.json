@@ -1,5 +1,21 @@
 [
  {
+  "date": "2026-12-01",
+  "version": "2.24.42",
+  "notes": [
+   "🎄 Tennobaum Companion Calendar community contest (Dec 1–18): Companion-themed calendar creation on the official forums; 1st place Kullervo Prime Access, 2nd 1,000 Plat, 3rd 750 Plat; winners announced in January.",
+   "🎬 2 new videos: PlayWarframe Tennobaum 2026 Kick-off + Pupsker All Free Warframe Loot With Tennobaum 2026! (video library now 149)."
+  ]
+ },
+ {
+  "date": "2026-12-01",
+  "version": "2.24.41",
+  "notes": [
+   "🎄 TENNOBAUM 2026 IS LIVE (Dec 1 – Jan 6): gift in-game items to fellow Tenno to unlock community rewards — Brysko glyph + Thornbak Solstice skin, Kompressa + Furax Solstice skins, Sigma Solstice armor, Mistelsprigg Signa — while DE donates to the Humane Society of London and Middlesex (goal 100,000 gifts). Companion Calendar contest entries due Dec 18.",
+   "🛒 NOTE: Black Friday sale, Baro Nov 27–29 and Movember notes removed — all ended Nov 30. Prime Resurgence (Sevagoth/Hydroid) runs through Dec 17."
+  ]
+ },
+ {
   "version": "2.24.40",
   "date": "2026-12-01",
   "notify": true,

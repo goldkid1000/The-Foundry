@@ -1,8 +1,11 @@
 {
- "version": "2.24.40",
+ "version": "2.24.42",
  "updated": "2026-12-01",
  "notify": true,
  "notes": [
+  "🎄 TENNOBAUM COMPANION CALENDAR CONTEST (Dec 1–18): share a Companion-themed holiday calendar creation on the official forums — 1st place wins Kullervo Prime Access, 2nd 1,000 Platinum, 3rd 750 Platinum. Winners announced in January; no AI images, WIP proof required. Entries close Fri Dec 18, 11:59 PM ET.",
+  "🎬 2 NEW VIDEOS: PlayWarframe — “Warframe | Tennobaum 2026 Kick-off” (official Tennobaum event intro: gifting, community rewards, charity) + Pupsker — “All Free Warframe Loot With Tennobaum 2026!” (Solstice skins, glyphs, free 1-credit market items, Twitch drops). Video library now at 149 total.",
+  "🎄 TENNOBAUM 2026 IS LIVE (Dec 1 – Jan 6): gift in-game items to fellow Tenno to unlock community rewards — Brysko glyph + Thornbak Solstice skin, Kompressa + Furax Solstice skins, Sigma Solstice armor, Mistelsprigg Signa — while DE donates to the Humane Society of London and Middlesex (goal 100,000 gifts). Companion Calendar contest entries due Dec 18.",
   "🔧 MODS PAGE FIX: removed 19 placeholder “set mod” cards that showed as real mods (only “See in-game Codex” as the effect) — the real set mods were already listed separately; Mods count now 1,737. Mods search with no matches now shows a message instead of a blank list. What's New dialog backfilled to v2.24.38/v2.24.39 (it had stopped at v2.24.35).",
   "🎬 2 NEW VIDEOS: Tactical Potato — “One of Warframe's Best Secondaries Is Back! Don't Miss It!” (Epitaph Prime primer + charged-shot builds, Aya farm) + “These Two Prime Monsters Are HERE!” (Sevagoth Prime + Hydroid Prime Resurgence guide, beginner mod setup). Video library now at 147 total.",
   "📰 DEVSTREAM 199 — FULL RECAP LIVE: the official written recap is out (warframe.com/news/devstream-199-overview) — Tau Dec 9, Fornax + Perita gameplay, Kullervo Prime trailer, Loki Heirloom 2027, new Tau damage mods + 4 augments.",
@@ -18,7 +21,7 @@
   "📰 TENNOCON 2027: returns to London, Ontario, July 16–17, 2027. Tickets on sale Feb 10, 2027 at 2 PM ET via Eventbrite — GA $50 CAD, GA + Floor $75 CAD, VIP $150 CAD, Legendary $1,000 CAD (2 only). Every ticket includes the 2027 TennoCon Digital Pack; Day 0 early access Thu July 15.",
   "📰 THE GAME AWARDS — DEC 10: Warframe nominated for Best Community Support — voting open. Watch 30 min on Twitch with a linked account for a free Caliban + Warframe Slot; in-game Caliban-part Alerts run Dec 11–18.",
   "🎰 Casino Night on Tau community contest — submit a film-noir Captura or illustration by Fri Dec 4 for a shot at Prime Access, the Tau Complete Collection, and more.",
-  "🛒 Black Friday Sale live through Nov 30; Baro Ki'Teer Nov 27–29. Prime Resurgence now Sevagoth/Hydroid through Dec 17; Movember ends Nov 30.",
+  "🛒 Prime Resurgence now Sevagoth/Hydroid through Dec 17.",
   "No new hotfix since Hotfix 44.1.4 + 44.1.4.1 — hotfixing stays paused until Tau in December."
  ]
 }
