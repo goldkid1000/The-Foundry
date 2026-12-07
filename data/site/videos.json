@@ -1345,8 +1345,44 @@
   "title": "Top 40 BEST Weapons in Warframe 2026",
   "channel": "iFlynn",
   "category": "Builds",
-  "description": "iFlynn ranks the 40 best weapons in Warframe for 2026 \u2014 primaries, secondaries, and melee \u2014 with builds and what makes each one worth using. ~45 min. (Upload ~Nov 30, 2026.)",
+  "description": "iFlynn ranks the 40 best weapons in Warframe for 2026 — primaries, secondaries, and melee — with builds and what makes each one worth using. ~45 min. (Upload ~Nov 30, 2026.)",
   "item": "",
+  "type": "build"
+ },
+ {
+  "id": "JUUxMryCwrg",
+  "title": "THESE ARE THE GOD-TIER WARFRAMES OF 2026!",
+  "channel": "Grind Hard Squad",
+  "category": "Builds",
+  "description": "Grind Hard Squad's opinionated god-tier Warframes of 2026 — Banshee, Jade, Zephyr, Frost, Kullervo — plus the meta picks that are strong but less fun. (Upload ~Nov 10, 2026.)",
+  "item": "",
+  "type": "build"
+ },
+ {
+  "id": "U-RYYcdXKAM",
+  "title": "Do This BEFORE Warframe Tau Releases",
+  "channel": "ExburLegion",
+  "category": "Beginner",
+  "description": "Pre-Tau checklist: finish Prologue to Tau, get update-ready, clean your inventory, and decide on Kullervo Prime before Dec 9. (Upload ~Nov 30, 2026.)",
+  "item": "",
+  "type": "guide"
+ },
+ {
+  "id": "OmgMZnLYXEY",
+  "title": "Tau is Basically Warframe 2",
+  "channel": "Truds",
+  "category": "Beginner",
+  "description": "Tau overview: Fornax and Perita, the new Star Chart and gameplay systems, Kullervo Prime, and the Loki rework. (Upload ~Nov 27, 2026.)",
+  "item": "",
+  "type": "guide"
+ },
+ {
+  "id": "xNqKE5mzZvw",
+  "title": "Warframe Boar Prime Build 2026: 1464% Crit Chance, Nidus Makes It BROKEN (Steel Path + Incarnon)",
+  "channel": "UmbraHq",
+  "category": "Builds",
+  "description": "Boar Prime Incarnon build paired with Nidus Prime for 1,464% primary crit chance — Steel Path shredding, plus a non-Nidus (Primary Crux) variant for any frame. (Upload Dec 5, 2026.)",
+  "item": "Boar Prime",
   "type": "build"
  }
 ]
