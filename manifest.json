@@ -1,5 +1,5 @@
 {
-  "background_color": "#0a0e1a",
+  "background_color": "#141110",
   "description": "Warframe builds, farms, prices & guides",
   "display": "fullscreen",
   "icons": [
@@ -17,5 +17,5 @@
   "name": "The Foundry",
   "short_name": "Foundry",
   "start_url": "index.html",
-  "theme_color": "#0a0e1a"
+  "theme_color": "#141110"
 }

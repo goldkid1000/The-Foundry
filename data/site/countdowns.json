@@ -1,7 +1,7 @@
 [
  {
-  "date": "2026-12-09T14:00:00-05:00",
-  "description": "Tau arrives Dec 9 — new star system (Fornax + Perita), Brysko, Kullervo Prime Access, new damage types Rend/Marrow/Bind. Exact launch time TBA; 2 PM ET shown as a placeholder — watch warframe.com. Source: warframe.com/tau + Devstream #199.",
+  "date": "2026-12-09T11:00:00-05:00",
+  "description": "Tau arrives Dec 9 — new star system (Fornax + Perita), Brysko, Kullervo Prime Access, new damage types Rend/Marrow/Bind. Official activation 11:00 AM ET (16:00 UTC), per the official news feed. Source: warframe.com/tau + Devstream #199.",
   "kind": "launch",
   "name": "Warframe: Tau launches"
  },
@@ -12,15 +12,15 @@
   "name": "The Game Awards 2026 — free Caliban drop"
  },
  {
+  "date": "2026-12-11T14:00:00.000Z",
+  "description": "Baro Ki'Teer at Larunda Relay, Mercury. Fri Dec 11, 9 AM ET -> Sun Dec 13, 9 AM ET. Source: warframestat.us voidTrader.",
+  "kind": "launch",
+  "name": "Baro Ki'Teer returns"
+ },
+ {
   "date": "2027-02-10T14:00:00-05:00",
   "description": "Tickets via Eventbrite, Feb 10 at 2 PM ET. GA $50 CAD, GA + Floor $75 CAD, VIP $150 CAD, Legendary $1,000 CAD (2 only). TennoCon July 16–17, 2027, London, Ontario. Source: warframe.com.",
   "kind": "launch",
   "name": "TennoCon 2027 tickets on sale"
- },
- {
-  "date": "2026-11-27T14:00:00.000Z",
-  "description": "Baro Ki'Teer at Strata Relay, Earth. Fri Nov 27, 9 AM ET -> Sun Nov 29, 9 AM ET. Source: warframestat.us voidTrader.",
-  "kind": "launch",
-  "name": "Baro Ki'Teer returns"
  }
 ]

@@ -1,7 +1,7 @@
 /* The Foundry — Mod Mixer (v2.24.0).
    Pick a warframe or weapon, slot mods yourself, and see a build that is
    honest about what it knows:
-   - Every mod comes from the Vault's real 1,756-mod list. Nothing invented.
+   - Every mod comes from the Vault's real 1,737-mod list. Nothing invented.
    - Capacity uses LIVE drain data (warframestat.us, baseDrain +
      fusionLimit — the same source the Workshop's capacity check uses).
      A drain that can't be fetched is flagged unknown, never guessed.

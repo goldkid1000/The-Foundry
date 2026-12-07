@@ -20,7 +20,7 @@
   /* v2.24.1: this stamp was missed by the 2.23.5/2.23.6/2.24.0 pushes — that stale
      stamp caused the update loop. It MUST move on every release, together with
      version.json, data/site/version.json, sw.js CACHE_NAME and the ?v= stamps. */
-  var TV_BUILD_VERSION = '2.24.45';
+  var TV_BUILD_VERSION = '2.24.46';
 
   /* v2.17.0 — BOOT SELF-HEAL (the permanent stale-cache fix).
      Problem it ends: Safari's HTTP cache can serve an old index.html, which
@@ -127,9 +127,18 @@
          every comma INSIDE the sentences too, shredding each note into
          fragment bullets ("the Vault's real 1" / "756-mod"). */
       if (Array.isArray(data.notes)) {
+        /* v2.24.46: cap the popup at the first 5 notes — the full array is
+           20+ bullets and the popup used to scroll forever. The rest live
+           in What's New (header pill); the link below opens it. */
+        var shown = data.notes.slice(0, 5);
+        var extra = data.notes.length - shown.length;
         notesHTML = '<ul class="tv-upd-list">' +
-          data.notes.map(function (n) { return '<li>' + escapeHtml(String(n).trim()) + '</li>'; }).join('') +
+          shown.map(function (n) { return '<li>' + escapeHtml(String(n).trim()) + '</li>'; }).join('') +
           '</ul>';
+        if (extra > 0) {
+          notesHTML += '<p class="tv-upd-more"><a href="#" id="tv-upd-more-link">' +
+            'See What\'s New for the full list →</a></p>';
+        }
       } else {
         notesHTML = '<p class="tv-upd-notes">' + escapeHtml(String(data.notes)) + '</p>';
       }
@@ -165,6 +174,15 @@
     p.querySelector('.tv-upd-dismiss').addEventListener('click', dismiss);
     p.querySelector('#tv-upd-later').addEventListener('click', dismiss);
     p.querySelector('#tv-upd-btn').addEventListener('click', startUpdate);
+    /* v2.24.46: "See What's New" opens the header What's New panel, which
+       lists the full changelog — dismiss this popup first so they don't stack. */
+    var moreLink = p.querySelector('#tv-upd-more-link');
+    if (moreLink) moreLink.addEventListener('click', function (e) {
+      e.preventDefault();
+      var pill = document.getElementById('tv-whatsnew');
+      dismiss();
+      if (pill) pill.click();
+    });
   }
 
   /* Dismiss/Later = "not this version", remembered per version. A future

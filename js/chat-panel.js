@@ -82,7 +82,22 @@
         rendered = true;
       } else {
         window.TVChat.ensureDB(function (err, db) {
-          if (err || !document.body.contains(els.body)) return;
+          if (!document.body.contains(els.body)) return;
+          if (err || !db) {
+            /* v2.24.46: never strand the panel on "Connecting to chat…" —
+               show the offline placeholder + a Retry that re-runs ensureDB. */
+            els.body.innerHTML = window.TVChat.placeholderHTML() +
+              '<p style="text-align:center;margin-top:10px">' +
+              '<button class="btn primary" id="tv-chat-retry" type="button">↻ Retry connection</button></p>';
+            var retry = document.getElementById('tv-chat-retry');
+            if (retry) retry.addEventListener('click', function () {
+              els.body.innerHTML = '<div class="loading">Connecting to chat…</div>';
+              rendered = false;
+              open();
+            });
+            rendered = true;
+            return;
+          }
           window.TVChat.renderInto(els.body, db, { limit: 30, showOnline: true });
           rendered = true;
         });

@@ -11,6 +11,11 @@
     { id: 'halloween',    name: 'Halloween',    emoji: '🎃', from: [10, 1],  to: [10, 31] },
     { id: 'christmas',    name: 'Christmas',    emoji: '🎄', from: [12, 1],  to: [12, 26] },
     { id: 'newyear',      name: 'New Year',     emoji: '🎆', from: [12, 27], to: [1, 2]   },
+    /* v2.24.46: Tennobaum runs to Jan 6 but christmas ends Dec 26 and
+       newyear ends Jan 2 — Jan 3–6 were unthemed. This entry reuses the
+       christmas Santa-hat costume + snowflakes (see COSTUMES/PARTICLES
+       aliases below). Placed AFTER newyear so New Year still wins Dec 27–Jan 2. */
+    { id: 'tennobaum',    name: 'Tennobaum',    emoji: '🎄', from: [1, 3],   to: [1, 6]   },
     { id: 'valentine',    name: "Valentine's",  emoji: '💘', from: [2, 7],   to: [2, 14]  },
     { id: 'stpatrick',    name: "St. Patrick's",emoji: '🍀', from: [3, 10],  to: [3, 17]  },
     { id: 'july4',        name: '4th of July',  emoji: '🎇', from: [7, 1],   to: [7, 7]   },
@@ -18,9 +23,11 @@
   ];
 
   /* particle emoji per holiday */
+  /* v2.24.46: Tennobaum (Jan 3–6) reuses the Christmas look */
   var PARTICLES = {
     halloween:    ['🎃', '🦇', '👻', '🕷️'],
     christmas:    ['❄️', '✨', '🔔'],
+    tennobaum:    ['❄️', '✨', '🔔'],
     newyear:      ['🎆', '✨', '🥂'],
     valentine:    ['💕', '💖', '❤️'],
     stpatrick:    ['🍀', '🌈', '✨'],
@@ -175,6 +182,9 @@
         '<text x="42" y="16" font-size="9">🦃</text>'
     }
   };
+
+  /* v2.24.46: Tennobaum (Jan 3–6) reuses the Christmas Santa-hat costume */
+  COSTUMES.tennobaum = COSTUMES.christmas;
 
   function getHolidayCostume(variant) {
     var h = window.TV && window.TV.holiday;
