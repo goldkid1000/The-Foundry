@@ -1,5 +1,13 @@
 [
  {
+  "date": "2026-12-10",
+  "version": "2.24.49",
+  "notes": [
+   "🎯 MOD MIXER — ELEMENTAL MODS, EASY TO FIND: the mod picker has an 'Elemental only' switch that shows just the mods carrying an element — Hellfire, Cryo Rounds, Stormbringer, Fever Strike and the rest — and it works with the search box and compat filter together. With the switch on, every elemental mod shows at once; with it off, the list now has a 'Show more' button instead of stopping at 120. Elemental damage is still marked approximate, and the damage gauge, elements, capacity rules and set bonuses are untouched.",
+   "📱 MIXER NOTE: companion elemental mods (Burning Claws, Chilling Claws, Shock Collar and the rest) still aren't offered — the mixer has no companion picker yet. That's the next step, not this version."
+  ]
+ },
+ {
   "date": "2026-12-09",
   "version": "2.24.48",
   "notes": [

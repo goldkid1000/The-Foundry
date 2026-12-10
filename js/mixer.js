@@ -1,4 +1,4 @@
-/* The Foundry — Mod Mixer (v2.24.48).
+/* The Foundry — Mod Mixer (v2.24.49).
    Pick a warframe or weapon, slot mods yourself, and see a build that is
    honest about what it knows:
    - Every mod comes from the Vault's real 1,737-mod list. Nothing invented.
@@ -209,6 +209,32 @@
   MX.auraFits = function (mod) { return !MX.isRiven(mod) && mod.compat === 'AURA'; };
   MX.stanceFits = function (mod) { return !MX.isRiven(mod) && mod.type === 'Stance Mod'; };
 
+  /* ---------- picker filtering (v2.24.49) ----------
+     Search text + compat + Elemental-only compose in one place, so the
+     picker list and the tests share the same rule. The Elemental filter
+     uses the same detection as the Elements section (MX.elementOfMod) —
+     a mod counts as elemental only when its effect text carries a
+     "+N% <Element>" clause. */
+  MX.isElementalMod = function (mod) { return !!MX.elementOfMod(mod); };
+  MX.pickerFilter = function (mod, opts) {
+    if (!mod) return false;
+    opts = opts || {};
+    if (opts.q && norm(mod.name).indexOf(opts.q) === -1) return false;
+    if (opts.compat && opts.compat !== 'any' && mod.compat !== opts.compat) return false;
+    if (opts.elemental && !MX.elementOfMod(mod)) return false;
+    return true;
+  };
+
+  /* List cap (v2.24.49): the Elemental filter shows every match (the
+     elemental pool is small — tens of records, not hundreds); otherwise
+     the list pages PICKER_PAGE at a time behind a "Show more" button,
+     so phones never render the whole Vault list at once. Pure, DOM-free. */
+  MX.PICKER_PAGE = 120;
+  MX.pickerLimit = function (total, elemental, shown) {
+    var limit = elemental ? total : Math.min(total, shown || MX.PICKER_PAGE);
+    return { limit: limit, more: total - limit };
+  };
+
   /* ---------- capacity ---------- */
   /* slots: [{mod, pol}], extra: {mod, pol, kind} | null (aura/stance).
      drains: {normName: maxDrain}. potato: rank-30 capacity 60 vs 30.
@@ -390,7 +416,7 @@
     item: null, family: null,
     slots: [], extra: null, potato: true, dmgMode: 'normal',
     drains: {}, drainLoading: {},
-    pickerTarget: null, pickerQuery: '', pickerCompat: 'any'
+    pickerTarget: null, pickerQuery: '', pickerCompat: 'any', pickerElemental: false
   };
   for (var si = 0; si < 8; si++) state.slots.push({ mod: null, pol: 'none' });
 
@@ -633,7 +659,8 @@
 
   function openPicker(holder, isExtra) {
     state.pickerTarget = isExtra ? 'extra' : holder;
-    state.pickerQuery = ''; state.pickerCompat = 'any';
+    state.pickerQuery = ''; state.pickerCompat = 'any'; state.pickerElemental = false;
+    pickerShown = MX.PICKER_PAGE;
     renderPicker();
     $('mix-picker').scrollIntoView();
   }
@@ -644,6 +671,10 @@
      debounced 150ms — the old code rebuilt all 120 rows and
      re-focused the input on every keystroke. */
   var pickerShellFor = null, pickerDebounce = null;
+  /* How many unfiltered rows the list shows (v2.24.49 paging). Reset on
+     every fresh open / new search / filter change; the Elemental filter
+     ignores it and shows every match. */
+  var pickerShown = MX.PICKER_PAGE;
   function renderPicker() {
     var box = $('mix-picker');
     if (!state.pickerTarget) { box.innerHTML = ''; pickerShellFor = null; return; }
@@ -660,16 +691,25 @@
     box.innerHTML = '<h3>Pick a mod</h3>' +
       '<div class="field"><input id="mix-pq" type="search" placeholder="Search ' + pool.length + ' mods…" value="' + esc(state.pickerQuery) + '" autocomplete="off"></div>' +
       '<div class="mix-row mix-picker-bar">' + compatSel +
+      '<button class="btn small' + (state.pickerElemental ? ' mix-mode-on' : '') + '" id="mix-elem" type="button" aria-pressed="' + (state.pickerElemental ? 'true' : 'false') + '">Elemental only</button> ' +
       '<button class="btn small" id="mix-pclose">Close picker</button></div>' +
       '<p id="mix-pick-msg" class="mix-warn" hidden></p>' +
       '<div id="mix-plist" class="item-list mix-plist"></div>';
     $('mix-pq').addEventListener('input', function (e) {
       state.pickerQuery = e.target.value;
+      pickerShown = MX.PICKER_PAGE;
       if (pickerDebounce) clearTimeout(pickerDebounce);
       pickerDebounce = setTimeout(renderPickerList, 150);
     });
     var cs = $('mix-compat');
-    if (cs) cs.addEventListener('change', function (e) { state.pickerCompat = e.target.value; renderPickerList(); });
+    if (cs) cs.addEventListener('change', function (e) { state.pickerCompat = e.target.value; pickerShown = MX.PICKER_PAGE; renderPickerList(); });
+    $('mix-elem').addEventListener('click', function () {
+      /* Toggling only re-renders the result list — the shell (and the
+         search input) is untouched, so focus and caret stay put. */
+      state.pickerElemental = !state.pickerElemental;
+      pickerShown = MX.PICKER_PAGE;
+      renderPickerList();
+    });
     $('mix-pclose').addEventListener('click', function () { state.pickerTarget = null; renderPicker(); });
     renderPickerList();
     var pq = $('mix-pq');
@@ -683,18 +723,31 @@
     var pool = pickerPool();
     var q = norm(state.pickerQuery);
     var filtered = pool.filter(function (m) {
-      if (q && norm(m.name).indexOf(q) === -1) return false;
-      if (state.pickerCompat !== 'any' && m.compat !== state.pickerCompat) return false;
-      return true;
+      return MX.pickerFilter(m, { q: q, compat: state.pickerCompat, elemental: state.pickerElemental });
     });
-    var list = filtered.slice(0, 120);
+    /* Keep the toggle's pressed look in step even when the shell was
+       built on an earlier open (the shell is built once per target). */
+    var eb = $('mix-elem');
+    if (eb) {
+      eb.classList.toggle('mix-mode-on', state.pickerElemental);
+      eb.setAttribute('aria-pressed', state.pickerElemental ? 'true' : 'false');
+    }
+    var cap = MX.pickerLimit(filtered.length, state.pickerElemental, pickerShown);
+    var list = filtered.slice(0, cap.limit);
     listEl.innerHTML = list.map(function (m) {
       return '<a href="#" class="list-item" data-mod="' + esc(m.name) + '"><div><h3>' + esc(m.name) +
         (m.polarity ? ' ' + MX.polBadge(m.polarity) : '') +
         (m.compat ? ' <span class="badge type">' + esc(m.compat) + '</span>' : '') + '</h3>' +
         '<p class="muted small">' + esc((m.effect || '').slice(0, 130)) + '</p></div></a>';
     }).join('') || '<p class="muted">Nothing matches.</p>';
-    if (filtered.length > 120) listEl.innerHTML += '<p class="muted small">Showing 120 of ' + filtered.length + ' — narrow the search to see more.</p>';
+    if (cap.more > 0) {
+      listEl.innerHTML += '<p class="muted small">Showing ' + list.length + ' of ' + filtered.length +
+        ' — <button class="btn small" id="mix-show-more" type="button">Show more (' + cap.more + ' more)</button></p>';
+    } else if (filtered.length > MX.PICKER_PAGE) {
+      listEl.innerHTML += '<p class="muted small">Showing all ' + filtered.length + '.</p>';
+    }
+    var sm = $('mix-show-more');
+    if (sm) sm.addEventListener('click', function () { pickerShown += MX.PICKER_PAGE; renderPickerList(); });
     Array.prototype.forEach.call(box.querySelectorAll('[data-mod]'), function (a) {
       a.addEventListener('click', function (e) {
         e.preventDefault();

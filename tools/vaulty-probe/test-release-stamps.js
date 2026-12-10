@@ -12,8 +12,8 @@ const path = require('path');
 const { execSync } = require('child_process');
 
 const ROOT = path.join(__dirname, '..', '..');
-const VER = '2.24.48';
-const OLD = '2.24.47';
+const VER = '2.24.49';
+const OLD = '2.24.48';
 
 let pass = 0, fail = 0;
 const failures = [];
@@ -25,7 +25,7 @@ const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
 
 const rootVer = JSON.parse(read('version.json'));
 check('V1: root version.json reads ' + VER, rootVer.version === VER, String(rootVer.version));
-check('V2: root version.json notes lead with the Mod Mixer damage work (headline feature)',
+check('V2: root version.json notes lead with the Mod Mixer picker work (headline feature)',
   Array.isArray(rootVer.notes) && rootVer.notes.length > 0 && rootVer.notes[0].indexOf('MOD MIXER') !== -1);
 const siteVer = JSON.parse(read('data/site/version.json'));
 check('V3: data/site/version.json reads ' + VER, siteVer.version === VER, String(siteVer.version));
