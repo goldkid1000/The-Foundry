@@ -1,5 +1,17 @@
 [
  {
+  "date": "2026-12-09",
+  "version": "2.24.47",
+  "notes": [
+   "🎯 MOD BUILDER — NEW PAGE: pick any of the 123 Warframes and any weapon, slot real mods from the Vault, and see the real damage — per shot, DPS, crit, status, multishot, faction — normal vs Steel Path, with an animated damage gauge. Ability stats (Strength/Duration/Range/Efficiency) are shown; ability damage is never guessed, because the Vault has no base ability damage numbers.",
+   "💬 VAULT GUIDE ANSWERS FROM REAL DATA: “what mods should I put on X” is now answered from the Mod Builder's computed numbers — the highest-damage mod combos the builder can actually measure — with a one-tap link to open them in the builder.",
+   "🐛 CHAT RETRY FIX: if the chat backend failed to load, the Retry button could never work — the failed connection was cached forever. A retry now genuinely reconnects.",
+   "🎨 UI REFRESH — EMBER FORGE, SECOND PASS: warmer page glow, brighter secondary text, ember bars on section headings, deeper panels, and a clearer sidebar and tab bar.",
+   "🔧 MOD DATA NOTE: the Vault lists most mods 2–3 times with different values and no rank field (132 duplicate names). The builder picks the verified max-rank entry where one is known (Serration +165% and friends). Eight frame mods (Vitality, Intensify, Continuity, Streamline, Stretch, Steel Fiber, Redirection, Flow) use verified in-game values because the Vault's text is wrong for them since Update 34.0.",
+   "❓ OPEN QUESTIONS (unchanged): the Grind Hard Squad Vauban video stays in the library, and firestore.rules is untouched — both still need your call."
+  ]
+ },
+ {
   "date": "2026-12-06",
   "version": "2.24.46",
   "notes": [

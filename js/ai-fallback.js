@@ -3864,6 +3864,16 @@ function oneShotBuildAnswer(t) {
         if (qAns) return qAns;
       }
     }
+    /* v2.24.47: MOD BUILDER ANSWERS — "what mods should I put on X"
+       is answered from the builder's computed stats (js/ai-builder.js
+       + js/mod-builder.js), never from memory. Runs before the generic
+       build intent below so a mod question gets numbers, not a
+       template. When the builder data isn't loaded yet it returns
+       null and the older paths below answer instead. */
+    if (window.TVBuilderAI && window.TVBuilderAI.isModQuestion(t)) {
+      var mbAns = window.TVBuilderAI.answerModQuestion(q);
+      if (mbAns) return mbAns;
+    }
     /* curated 8-mod templates for meta one-shot weapons (with WHY for each mod) */
     var templateKeys = Object.keys(ONE_SHOT_TEMPLATES);
     for (var ti = 0; ti < templateKeys.length; ti++) {

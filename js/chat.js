@@ -33,7 +33,12 @@
     })(0);
   }
 
-  /* ensureDB(cb): cb(err, db) — loads SDK + initializes Firebase once. */
+  /* ensureDB(cb): cb(err, db) — loads SDK + initializes Firebase once.
+     v2.24.47: the cached promise is RESET on rejection. Before this fix
+     a failed first attempt left the rejected promise cached forever, so
+     the chat panel's Retry button re-ran ensureDB, got the same dead
+     promise back, and could never succeed. Now a retry genuinely
+     re-attempts the SDK load + init. */
   var dbPromise = null;
   function ensureDB(cb) {
     if (dbPromise) { dbPromise.then(function (db) { cb(null, db); }, function (e) { cb(e); }); return; }
@@ -47,7 +52,9 @@
         } catch (e) { reject(e); }
       });
     });
-    dbPromise.then(function (db) { cb(null, db); }, function (e) { cb(e); });
+    /* the rejection handler below is what makes Retry work: it clears
+       the cache so the NEXT ensureDB call builds a fresh promise. */
+    dbPromise.then(function (db) { cb(null, db); }, function (e) { dbPromise = null; cb(e); });
   }
 
   function fmtTime(ts) {

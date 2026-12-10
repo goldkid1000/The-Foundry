@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mod Builder — The Foundry</title>
+<meta name="description" content="Build any Warframe and weapon from the Vault's real data and see the real damage — normal vs Steel Path, with a clear gauge.">
+<link rel="stylesheet" href="css/style.css?v=2.24.47">
+<link rel="icon" href="images/favicon-32.png" type="image/png">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#141110">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="The Foundry">
+</head>
+<body data-page="mod-builder" data-crumb="Home,Mod Builder">
+<div id="site-header"></div>
+<div class="layout">
+<aside id="sidebar"></aside>
+<main id="main">
+<div id="breadcrumbs"></div>
+<h1>🎯 Mod Builder</h1>
+<div class="notice"><b>What is this?</b> Pick any Warframe and any weapon, slot real mods from the Vault, and see the real damage — normal missions vs Steel Path. Nothing here is guessed: every number comes from the Vault's data and the Warframe Wiki formulas listed at the bottom of this page.</div>
+
+<div class="panel" id="mb-pickers">
+  <h2>Your loadout</h2>
+  <div class="field"><label for="mb-frame">Warframe <span class="muted small" id="mb-frame-count"></span></label>
+    <select id="mb-frame" aria-label="Warframe"></select></div>
+  <div class="field"><label for="mb-weapon">Weapon <span class="muted small" id="mb-weapon-count"></span></label>
+    <select id="mb-weapon" aria-label="Weapon"></select>
+    <p class="muted small" style="margin:4px 0 0">37 Zaw strike parts have no base damage in the Vault, so they can't be built here yet — every other weapon (611) is in the list.</p></div>
+  <div class="field"><label for="mb-faction">Enemy faction (for Bane mods)</label>
+    <select id="mb-faction" aria-label="Enemy faction">
+      <option value="grineer" selected>Grineer</option>
+      <option value="corpus">Corpus</option>
+      <option value="infested">Infested</option>
+      <option value="corrupted">Corrupted</option>
+      <option value="sentient">Sentient</option>
+    </select></div>
+  <div class="field"><label>Mode</label>
+    <div style="display:flex;gap:8px;flex-wrap:wrap" role="group" aria-label="Mode">
+      <button type="button" class="btn primary" id="mb-mode-normal">Normal</button>
+      <button type="button" class="btn" id="mb-mode-sp">Steel Path</button>
+    </div>
+    <p class="muted small" style="margin:4px 0 0" id="mb-mode-note">Normal: enemies at level 30. Steel Path: level 130, 2.5× health, armor up to the 2,700 cap.</p></div>
+</div>
+
+<div class="panel" id="mb-gauge-panel" aria-label="Damage gauge">
+  <h2>Damage</h2>
+  <div class="mb-gauge-wrap">
+    <svg class="mb-gauge" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Damage gauge">
+      <circle class="mb-gauge-track" cx="100" cy="100" r="80"></circle>
+      <circle class="mb-gauge-arc" id="mb-gauge-arc" cx="100" cy="100" r="80"></circle>
+      <text class="mb-gauge-num" id="mb-gauge-num" x="100" y="96" text-anchor="middle">0</text>
+      <text class="mb-gauge-lbl" id="mb-gauge-lbl" x="100" y="120" text-anchor="middle">damage per shot</text>
+      <text class="mb-gauge-sub" id="mb-gauge-sub" x="100" y="140" text-anchor="middle"></text>
+    </svg>
+    <div class="mb-gauge-stats" id="mb-gauge-stats"></div>
+  </div>
+  <p class="muted small" id="mb-gauge-note"></p>
+</div>
+
+<div class="panel">
+  <h2>Warframe mods <span class="muted small">— 8 slots</span></h2>
+  <p class="muted small">Tap a slot to pick a mod. Only mods that fit this Warframe are offered.</p>
+  <div class="mb-slots" id="mb-frame-slots"></div>
+  <div id="mb-frame-stats"></div>
+</div>
+
+<div class="panel">
+  <h2>Weapon mods <span class="muted small">— 8 slots</span></h2>
+  <p class="muted small">Tap a slot to pick a mod. Only mods that fit this weapon are offered.</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+    <button type="button" class="btn primary" id="mb-suggest">✨ Suggest best mods</button>
+    <button type="button" class="btn" id="mb-clear-weapon">Clear weapon mods</button>
+    <button type="button" class="btn" id="mb-copy">📋 Copy build</button>
+  </div>
+  <div class="mb-slots" id="mb-weapon-slots"></div>
+  <div id="mb-weapon-stats"></div>
+</div>
+
+<div class="panel" id="mb-enemy-panel">
+  <h2>Against the enemy</h2>
+  <p class="muted small">Reference enemy: <b>Grineer Heavy Gunner</b> — base armor 500, base health 700, base level 8 (Codex values). Normal mode is level 30; Steel Path is level 130 with 2.5× health. Armor is capped at 2,700 in game.</p>
+  <div id="mb-enemy-stats"></div>
+</div>
+
+<div class="panel">
+  <h2>Abilities</h2>
+  <p class="muted small">Ability damage is <b>not shown</b> — the Vault stores ability descriptions only, with no base damage numbers, so any damage number here would be made up. What the builder can show honestly is how your mods change the ability stats.</p>
+  <div id="mb-abilities"></div>
+</div>
+
+<div class="panel" id="mb-uncounted-panel">
+  <h2>Mods not counted in the numbers</h2>
+  <p class="muted small">Some mods do things a damage number can't hold — they only work on kill, or only with a combo, or they change something else entirely. They are listed here instead of being silently ignored.</p>
+  <div id="mb-uncounted"><p class="muted">Nothing uncounted yet.</p></div>
+</div>
+
+<div class="panel">
+  <h2>How the numbers work</h2>
+  <div id="mb-formula" class="muted small"></div>
+</div>
+
+<div id="related"></div>
+</main>
+</div>
+<nav id="tabbar"></nav>
+<footer id="site-footer"></footer>
+
+<div id="mb-picker" class="mb-picker" hidden role="dialog" aria-label="Pick a mod">
+  <div class="mb-picker-head">
+    <h3 id="mb-picker-title">Pick a mod</h3>
+    <button type="button" class="btn small" id="mb-picker-close" aria-label="Close picker">✕ Close</button>
+  </div>
+  <div class="field"><input id="mb-picker-q" type="search" placeholder="Search mods…" aria-label="Search mods"></div>
+  <div class="mb-picker-list" id="mb-picker-list"></div>
+</div>
+
+<script src="js/app.js?v=2.24.47"></script>
+<script src="js/presence.js?v=2.24.47"></script>
+<script src="js/vaulty-social.js?v=2.24.47"></script>
+<script src="js/ai-fallback.js?v=2.24.47"></script>
+<script src="js/vaulty-live.js?v=2.24.47"></script>
+<script src="js/vaulty-watch.js?v=2.24.47"></script>
+<script src="js/vaulty-memory.js?v=2.24.47"></script>
+<script src="js/vaulty-learn.js?v=2.24.47"></script>
+<script src="js/vaulty-research.js?v=2.24.47"></script>
+<script src="js/vaulty-workshop.js?v=2.24.47"></script>
+<script src="js/vaulty-chips.js?v=2.24.47"></script>
+<script src="js/vaulty-voice.js?v=2.24.47"></script>
+<script src="js/ai.js?v=2.24.47"></script>
+<script src="js/mod-builder.js?v=2.24.47"></script>
+<script src="js/ai-builder.js?v=2.24.47"></script>
+<script>
+(function () {
+  'use strict';
+  var B = window.TVModBuilder;
+  var esc = window.TV.esc;
+  var $ = function (id) { return document.getElementById(id); };
+  var LS_KEY = 'tv-mod-builder-v1';
+
+  var DATA = { frames: [], weapons: [], mods: [] };
+  var state = {
+    frame: null, weapon: null, faction: 'grineer', mode: 'normal',
+    frameMods: [null, null, null, null, null, null, null, null],
+    weaponMods: [null, null, null, null, null, null, null, null]
+  };
+  var gaugeShown = 0; /* currently displayed gauge value (for animation) */
+  var reducedMotion = false;
+  try {
+    reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      document.body.classList.contains('tv-no-anim');
+  } catch (e) {}
+
+  function fmt(n, d) {
+    if (n == null || !isFinite(n)) return '—';
+    return Number(n).toLocaleString(undefined, { maximumFractionDigits: (d == null ? 0 : d) });
+  }
+  function fmtPct(n, d) { return fmt(n, d == null ? 1 : d) + '%'; }
+
+  function save() {
+    try {
+      localStorage.setItem(LS_KEY, JSON.stringify({
+        frame: state.frame && state.frame.name,
+        weapon: state.weapon && state.weapon.name,
+        faction: state.faction, mode: state.mode,
+        frameMods: state.frameMods.map(function (m) { return m && m.name; }),
+        weaponMods: state.weaponMods.map(function (m) { return m && m.name; })
+      }));
+    } catch (e) {}
+  }
+  function loadSaved() {
+    try { return JSON.parse(localStorage.getItem(LS_KEY) || 'null'); } catch (e) { return null; }
+  }
+
+  /* ---------- pickers ---------- */
+  function frameModPool() {
+    if (!state.frame) return [];
+    return DATA.mods.filter(function (m) {
+      return m.type === 'Warframe Mod' &&
+        (m.compat === 'WARFRAME' || m.compat === state.frame.name);
+    });
+  }
+  function weaponModPool() {
+    if (!state.weapon) return [];
+    var t = null;
+    if (state.weapon.type === 'Primary') t = 'Primary Mod';
+    else if (state.weapon.type === 'Secondary') t = 'Secondary Mod';
+    else if (state.weapon.type === 'Melee') t = 'Melee Mod';
+    else if (state.weapon.type === 'Archgun') t = 'Arch-Gun Mod';
+    else if (state.weapon.type === 'Archmelee') t = 'Arch-Melee Mod';
+    else return [];
+    return DATA.mods.filter(function (m) {
+      if (m.type !== t) return false;
+      if (/riven/i.test(m.type || '') || /riven/i.test(m.name || '')) return false;
+      return true;
+    });
+  }
+  function parsedLine(mod) {
+    var p = B.parseMod(mod);
+    var s = p.stats;
+    var bits = [];
+    if (s.damage) bits.push('+' + s.damage + '% damage');
+    if (s.elemental) bits.push('+' + s.elemental + '% element');
+    if (s.critChance) bits.push('+' + s.critChance + '% crit chance');
+    if (s.critDamage) bits.push('+' + s.critDamage + '% crit damage');
+    if (s.multishot) bits.push('+' + s.multishot + '% multishot');
+    if (s.fireRate) bits.push((s.fireRate > 0 ? '+' : '') + s.fireRate + '% fire rate');
+    if (s.statusChance) bits.push('+' + s.statusChance + '% status');
+    if (s.factionMult !== 1) bits.push('×' + s.factionMult + ' vs ' + s.faction);
+    if (s.factionAdd) bits.push('+' + s.factionAdd + '% vs ' + s.faction);
+    if (s.strength) bits.push((s.strength > 0 ? '+' : '') + s.strength + '% strength');
+    if (s.duration) bits.push((s.duration > 0 ? '+' : '') + s.duration + '% duration');
+    if (s.range) bits.push((s.range > 0 ? '+' : '') + s.range + '% range');
+    if (s.efficiency) bits.push((s.efficiency > 0 ? '+' : '') + s.efficiency + '% efficiency');
+    if (s.health) bits.push('+' + s.health + '% health');
+    if (s.armor) bits.push('+' + s.armor + '% armor');
+    if (s.shields) bits.push('+' + s.shields + '% shields');
+    if (s.energy) bits.push('+' + s.energy + '% energy');
+    if (s.magazine) bits.push('+' + s.magazine + '% magazine');
+    if (s.reload) bits.push('+' + s.reload + '% reload speed');
+    var src = p.source === 'curated' ? ' · verified in-game value' : '';
+    if (!bits.length) return '<span class="muted">not counted: ' + esc(p.uncounted[0] || 'no usable number') + '</span>';
+    return esc(bits.join(' · ')) + '<span class="muted">' + src + '</span>';
+  }
+
+  /* ---------- slots ---------- */
+  function renderSlots() {
+    function slotBtn(kind, i, mod) {
+      var label = mod ? esc(mod.name) : 'Empty slot — tap to pick';
+      var sub = mod ? parsedLine(mod) : 'nothing here yet';
+      return '<button type="button" class="mb-slot" data-kind="' + kind + '" data-idx="' + i + '">' +
+        '<span class="mb-slot-name">' + label + '</span>' +
+        '<span class="mb-slot-sub">' + sub + '</span>' +
+        (mod ? '<span class="mb-slot-x" data-clear="' + kind + '" data-idx="' + i + '" title="Remove">✕</span>' : '') +
+        '</button>';
+    }
+    $('mb-frame-slots').innerHTML = state.frameMods.map(function (m, i) { return slotBtn('frame', i, m); }).join('');
+    $('mb-weapon-slots').innerHTML = state.weaponMods.map(function (m, i) { return slotBtn('weapon', i, m); }).join('');
+    document.querySelectorAll('.mb-slot').forEach(function (el) {
+      el.addEventListener('click', function (e) {
+        var x = e.target.closest('[data-clear]');
+        if (x) {
+          e.stopPropagation();
+          if (x.getAttribute('data-clear') === 'frame') state.frameMods[+x.getAttribute('data-idx')] = null;
+          else state.weaponMods[+x.getAttribute('data-idx')] = null;
+          renderAll();
+          return;
+        }
+        openPicker(el.getAttribute('data-kind'), +el.getAttribute('data-idx'));
+      });
+    });
+  }
+
+  /* ---------- picker sheet ---------- */
+  var pickerKind = null, pickerIdx = 0, pickerQuery = '';
+  function openPicker(kind, idx) {
+    pickerKind = kind; pickerIdx = idx; pickerQuery = '';
+    $('mb-picker-title').textContent = (kind === 'frame' ? 'Pick a Warframe mod' : 'Pick a weapon mod') + ' — slot ' + (idx + 1);
+    $('mb-picker-q').value = '';
+    renderPickerList();
+    $('mb-picker').hidden = false;
+    $('mb-picker-q').focus();
+  }
+  function closePicker() { $('mb-picker').hidden = true; }
+  function renderPickerList() {
+    var pool = pickerKind === 'frame' ? frameModPool() : weaponModPool();
+    var q = pickerQuery.trim().toLowerCase();
+    var used = (pickerKind === 'frame' ? state.frameMods : state.weaponMods)
+      .map(function (m) { return m && m.name; });
+    var list = pool.filter(function (m) {
+      if (q && m.name.toLowerCase().indexOf(q) === -1 && (m.effect || '').toLowerCase().indexOf(q) === -1) return false;
+      return used.indexOf(m.name) === -1;
+    });
+    $('mb-picker-list').innerHTML =
+      '<button type="button" class="mb-pick" data-mod="">(leave empty)</button>' +
+      list.slice(0, 120).map(function (m) {
+        return '<button type="button" class="mb-pick" data-mod="' + esc(m.name) + '">' +
+          '<b>' + esc(m.name) + '</b><span class="muted small">' + esc(m.effect || '') + '</span>' +
+          '<span class="small">' + parsedLine(m) + '</span></button>';
+      }).join('') +
+      (list.length > 120 ? '<p class="muted small">Showing 120 of ' + list.length + ' — narrow the search to see more.</p>' : '') +
+      (list.length === 0 ? '<p class="muted">No mods match that search.</p>' : '');
+    document.querySelectorAll('#mb-picker-list .mb-pick').forEach(function (el) {
+      el.addEventListener('click', function () {
+        var name = el.getAttribute('data-mod');
+        var mod = name ? DATA.mods.filter(function (m) { return m.name === name; })[0] : null;
+        if (pickerKind === 'frame') state.frameMods[pickerIdx] = mod;
+        else state.weaponMods[pickerIdx] = mod;
+        closePicker();
+        renderAll();
+      });
+    });
+  }
+  $('mb-picker-close').addEventListener('click', closePicker);
+  $('mb-picker-q').addEventListener('input', function (e) {
+    pickerQuery = e.target.value;
+    renderPickerList();
+  });
+
+  /* ---------- gauge ---------- */
+  function setGauge(value, max, label, sub) {
+    var arc = $('mb-gauge-arc');
+    var num = $('mb-gauge-num');
+    $('mb-gauge-lbl').textContent = label;
+    $('mb-gauge-sub').textContent = sub || '';
+    function draw(v) {
+      var g = B.gaugeOffset(v, max);
+      arc.style.strokeDasharray = g.circ;
+      arc.style.strokeDashoffset = g.offset;
+      num.textContent = fmt(Math.round(v));
+    }
+    if (reducedMotion) { gaugeShown = value; draw(value); return; }
+    var from = gaugeShown, to = value, start = null;
+    gaugeShown = value;
+    function step(ts) {
+      if (start == null) start = ts;
+      var t = Math.min(1, (ts - start) / 600);
+      var e = 1 - Math.pow(1 - t, 3);
+      draw(from + (to - from) * e);
+      if (t < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  /* ---------- results ---------- */
+  function renderAll() {
+    save();
+    renderSlots();
+    var frameMods = state.frameMods.filter(Boolean);
+    var weaponMods = state.weaponMods.filter(Boolean);
+    var wres = state.weapon ? B.computeWeapon(state.weapon, weaponMods, { faction: state.faction }) : null;
+    var fres = state.frame ? B.computeFrame(state.frame, frameMods) : null;
+
+    /* gauge: effective damage in the selected mode, scaled against the
+       normal-mode number so Steel Path always reads lower, honestly. */
+    if (!wres) {
+      setGauge(0, 1, 'damage per shot', 'pick a weapon to start');
+      $('mb-gauge-stats').innerHTML = '<p class="muted">Pick a Warframe and a weapon above, then slot mods.</p>';
+      $('mb-gauge-note').textContent = '';
+    } else {
+      var nm = B.effectiveDamage(wres.avgPerShot, 'normal');
+      var sp = B.effectiveDamage(wres.avgPerShot, 'steelpath');
+      var cur = state.mode === 'steelpath' ? sp : nm;
+      var max = Math.max(nm.effective, 1);
+      setGauge(cur.effective, max,
+        state.mode === 'steelpath' ? 'effective damage · Steel Path' : 'effective damage · normal',
+        'vs ' + cur.enemy + ' · level ' + cur.level);
+      $('mb-gauge-stats').innerHTML =
+        '<div class="stat-row"><span class="muted">Crit chance</span><b>' + fmtPct(wres.critChance) + ' (' + wres.critTier.name + ')</b></div>' +
+        '<div class="stat-row"><span class="muted">Crit multiplier</span><b>×' + fmt(wres.critMultiplier, 2) + '</b></div>' +
+        '<div class="stat-row"><span class="muted">Damage per shot (raw)</span><b>' + fmt(Math.round(wres.avgPerShot)) + '</b></div>' +
+        '<div class="stat-row"><span class="muted">Damage per second</span><b>' + fmt(Math.round(wres.dps)) + '</b></div>' +
+        (wres.sustainedDps != null ? '<div class="stat-row"><span class="muted">Sustained DPS (with reload)</span><b>' + fmt(Math.round(wres.sustainedDps)) + '</b></div>' : '') +
+        '<div class="stat-row"><span class="muted">Status chance</span><b>' + fmtPct(wres.statusChance) + ' per ' + (wres.isMelee ? 'hit' : 'pellet') + '</b></div>' +
+        '<div class="stat-row"><span class="muted">Fire rate</span><b>' + fmt(wres.fireRate, 2) + '/s</b></div>' +
+        (wres.isMelee ? '' : '<div class="stat-row"><span class="muted">Multishot</span><b>×' + fmt(wres.pellets, 2) + ' pellets</b></div>') +
+        '<div class="stat-row"><span class="muted">Faction multiplier</span><b>×' + fmt(wres.factionMultiplier, 2) + (wres.factionApplied ? ' vs ' + wres.factionApplied : ' (no Bane mod)') + '</b></div>';
+      $('mb-gauge-note').textContent = 'The gauge is scaled to this build\'s normal-mode damage, so the Steel Path number always reads lower — armor and health do that, not your build.' +
+        (wres.elementalApprox ? ' Elemental damage is approximate: the Vault stores total damage, not the split between damage types.' : '');
+    }
+
+    /* weapon stats */
+    $('mb-weapon-stats').innerHTML = wres
+      ? '<h3>' + esc(state.weapon.name) + ' — base stats from the Vault</h3>' +
+        '<div class="stat-row"><span class="muted">Base damage</span><b>' + fmt(wres.baseDamage) + '</b></div>' +
+        '<div class="stat-row"><span class="muted">Base crit / multiplier</span><b>' + fmtPct(state.weapon.criticalChance) + ' / ×' + fmt(state.weapon.criticalMultiplier, 2) + '</b></div>' +
+        '<div class="stat-row"><span class="muted">Base status / fire rate</span><b>' + fmtPct(state.weapon.statusChance) + ' / ' + fmt(state.weapon.fireRate, 2) + '/s</b></div>'
+      : '<p class="muted">No weapon picked yet.</p>';
+
+    /* frame stats */
+    if (fres) {
+      $('mb-frame-stats').innerHTML =
+        '<h3>' + esc(state.frame.name) + ' — ability stats with your mods</h3>' +
+        '<div class="stat-row"><span class="muted">Ability Strength</span><b>' + fmt(fres.strength) + '%</b></div>' +
+        '<div class="stat-row"><span class="muted">Ability Duration</span><b>' + fmt(fres.duration) + '%</b></div>' +
+        '<div class="stat-row"><span class="muted">Ability Range</span><b>' + fmt(fres.range) + '%</b></div>' +
+        '<div class="stat-row"><span class="muted">Ability Efficiency</span><b>' + fmt(fres.efficiency) + '%' + (fres.efficiencyCapped ? ' (capped at 175% in game)' : '') + '</b></div>' +
+        '<div class="stat-row"><span class="muted">Health / Shields</span><b>' + fmt(Math.round(fres.health)) + ' / ' + fmt(Math.round(fres.shields)) + '</b></div>' +
+        '<div class="stat-row"><span class="muted">Armor</span><b>' + fmt(Math.round(fres.armor)) + '</b></div>' +
+        '<div class="stat-row"><span class="muted">Energy</span><b>' + fmt(Math.round(fres.energy)) + '</b></div>' +
+        '<div class="stat-row"><span class="muted">Effective health</span><b>' + fmt(Math.round(fres.effectiveHealth)) + '</b></div>' +
+        '<p class="muted small">Frame base stats come from the Vault (' + esc(state.frame.name) + ': ' + fmt(state.frame.health) + ' health, ' + fmt(state.frame.armor) + ' armor). Eight common Warframe mods use verified in-game values instead of the Vault\'s text — see "How the numbers work".</p>';
+      $('mb-abilities').innerHTML = fres.abilities.map(function (a) {
+        return '<div class="list-item"><h3>' + esc(a.name) + '</h3><p class="muted small">' + esc(a.description || '') + '</p>' +
+          '<p><b>Damage: not available</b> <span class="muted small">— no base damage number exists for this ability in the Vault, so no damage is shown. Ability Strength ' + fmt(fres.strength) + '% applies to it in game.</span></p></div>';
+      }).join('');
+    } else {
+      $('mb-frame-stats').innerHTML = '<p class="muted">No Warframe picked yet.</p>';
+      $('mb-abilities').innerHTML = '';
+    }
+
+    /* enemy */
+    if (wres) {
+      var nm2 = B.effectiveDamage(wres.avgPerShot, 'normal');
+      var sp2 = B.effectiveDamage(wres.avgPerShot, 'steelpath');
+      $('mb-enemy-stats').innerHTML =
+        '<div class="stat-row"><span class="muted">Normal (level ' + nm2.level + ') — enemy armor</span><b>' + fmt(Math.round(nm2.armor)) + '</b></div>' +
+        '<div class="stat-row"><span class="muted">Normal — damage blocked by armor</span><b>' + fmtPct(nm2.dr * 100) + '</b></div>' +
+        '<div class="stat-row"><span class="muted">Normal — effective damage per shot</span><b>' + fmt(Math.round(nm2.effective)) + '</b></div>' +
+        '<div class="stat-row"><span class="muted">Normal — enemy health / shots to kill</span><b>' + fmt(Math.round(nm2.health)) + ' / ' + fmt(nm2.shotsToKill) + '</b></div>' +
+        '<div class="stat-row"><span class="muted">Steel Path (level ' + sp2.level + ') — enemy armor</span><b>' + fmt(Math.round(sp2.armor)) + ' (capped)</b></div>' +
+        '<div class="stat-row"><span class="muted">Steel Path — damage blocked by armor</span><b>' + fmtPct(sp2.dr * 100) + '</b></div>' +
+        '<div class="stat-row"><span class="muted">Steel Path — effective damage per shot</span><b>' + fmt(Math.round(sp2.effective)) + '</b></div>' +
+        '<div class="stat-row"><span class="muted">Steel Path — enemy health / shots to kill</span><b>' + fmt(Math.round(sp2.health)) + ' / ' + fmt(sp2.shotsToKill) + '</b></div>' +
+        '<p class="muted small">Steel Path numbers are lower because the enemy is 100 levels higher (more armor, up to the 2,700 cap) and has 2.5× health. That is the armor doing its job — strip it (Corrosive, Heat, abilities) or use slash procs, which ignore armor.</p>';
+    } else {
+      $('mb-enemy-stats').innerHTML = '<p class="muted">Pick a weapon to see enemy numbers.</p>';
+    }
+
+    /* uncounted */
+    var unc = [];
+    if (wres) unc = unc.concat(wres.uncounted);
+    if (fres) unc = unc.concat(fres.uncounted);
+    $('mb-uncounted').innerHTML = unc.length
+      ? unc.map(function (u) {
+          return '<div class="stat-row"><span><b>' + esc(u.mod) + '</b></span><b class="muted">' + esc(u.reason) + '</b></div>';
+        }).join('')
+      : '<p class="muted">Nothing uncounted yet — every slotted mod is in the numbers.</p>';
+
+    /* formula box */
+    $('mb-formula').innerHTML =
+      '<p><b>Weapon:</b> base damage × (1 + damage mods) × (1 + elemental mods) × average crit (1 + crit chance × (crit multiplier − 1)) × pellets × faction multiplier. DPS multiplies by fire rate; sustained DPS accounts for magazine and reload.</p>' +
+      '<p><b>Crit tiers:</b> under 100% crit chance is yellow, 100–199% orange, 200%+ red. The average damage is a straight line — tiers change the colour, not the average.</p>' +
+      '<p><b>Enemy armor (Wiki: Armor, Enemy Level Scaling):</b> armor scales with level and caps at 2,700. Damage blocked = 90% × √(armor ÷ 2,700). Steel Path adds +100 levels and 2.5× health/shields; since Update 36 it does NOT multiply armor.</p>' +
+      '<p><b>Warframe:</b> ability Strength/Duration/Range/Efficiency add up on 100%. Efficiency caps at 175% in game. Health/armor/shields/energy scale the frame\'s own base stats. Effective health = health × (1 + armor ÷ 300).</p>' +
+      '<p><b>Mods the Vault gets wrong (fixed here, verified on the Wiki):</b> Vitality +100% Health, Redirection +100% Shield Capacity, Steel Fiber +100% Armor, Flow +100% Energy Max, Intensify +30% Ability Strength, Continuity +30% Ability Duration, Streamline +30% Ability Efficiency, Stretch +45% Ability Range. The Vault\'s text lists smaller numbers for these; the builder uses the real in-game max-rank numbers and marks them "verified in-game value".</p>' +
+      '<p><b>Not computed:</b> ability damage (no base numbers in the Vault), slash/heat procs over time, on-kill stacking mods (Galvanized stacks), combo-scaling mods (Blood Rush, Condition Overload), augments\' special effects, arcanes, and Rivens. Those are listed under "Mods not counted" when slotted.</p>';
+  }
+
+  /* ---------- controls ---------- */
+  function setMode(m) {
+    state.mode = m;
+    $('mb-mode-normal').className = 'btn' + (m === 'normal' ? ' primary' : '');
+    $('mb-mode-sp').className = 'btn' + (m === 'steelpath' ? ' primary' : '');
+    renderAll();
+  }
+  $('mb-mode-normal').addEventListener('click', function () { setMode('normal'); });
+  $('mb-mode-sp').addEventListener('click', function () { setMode('steelpath'); });
+  $('mb-faction').addEventListener('change', function (e) { state.faction = e.target.value; renderAll(); });
+  $('mb-frame').addEventListener('change', function (e) {
+    state.frame = DATA.frames.filter(function (f) { return f.name === e.target.value; })[0] || null;
+    state.frameMods = [null, null, null, null, null, null, null, null];
+    renderAll();
+  });
+  $('mb-weapon').addEventListener('change', function (e) {
+    state.weapon = DATA.weapons.filter(function (w) { return w.name === e.target.value; })[0] || null;
+    state.weaponMods = [null, null, null, null, null, null, null, null];
+    renderAll();
+  });
+  $('mb-suggest').addEventListener('click', function () {
+    if (!state.weapon) { alert('Pick a weapon first.'); return; }
+    var s = B.suggestWeaponMods(state.weapon, DATA.mods, { faction: state.faction, slots: 8 });
+    if (!s) { alert('This weapon has no base damage in the Vault, so it can\'t be built.'); return; }
+    state.weaponMods = [null, null, null, null, null, null, null, null];
+    s.mods.forEach(function (m, i) { state.weaponMods[i] = m; });
+    renderAll();
+  });
+  $('mb-clear-weapon').addEventListener('click', function () {
+    state.weaponMods = [null, null, null, null, null, null, null, null];
+    renderAll();
+  });
+  $('mb-copy').addEventListener('click', function () {
+    var lines = [];
+    lines.push((state.frame ? state.frame.name : 'No Warframe') + ' + ' + (state.weapon ? state.weapon.name : 'No weapon') + ' — Mod Builder build');
+    lines.push('Warframe mods: ' + state.frameMods.map(function (m) { return m ? m.name : '(empty)'; }).join(', '));
+    lines.push('Weapon mods: ' + state.weaponMods.map(function (m) { return m ? m.name : '(empty)'; }).join(', '));
+    if (state.weapon) {
+      var w = B.computeWeapon(state.weapon, state.weaponMods.filter(Boolean), { faction: state.faction });
+      if (w) {
+        lines.push('Damage per shot: ' + Math.round(w.avgPerShot) + ' · DPS: ' + Math.round(w.dps) +
+          ' · Crit ' + w.critChance.toFixed(0) + '% ×' + w.critMultiplier.toFixed(2));
+        lines.push('Effective vs Heavy Gunner — normal: ' + Math.round(B.effectiveDamage(w.avgPerShot, 'normal').effective) +
+          ' · Steel Path: ' + Math.round(B.effectiveDamage(w.avgPerShot, 'steelpath').effective));
+      }
+    }
+    var text = lines.join('\n');
+    function done(btn) { var b = btn; b.textContent = '✓ Copied'; setTimeout(function () { b.textContent = '📋 Copy build'; }, 1500); }
+    var btn = $('mb-copy');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(btn); }, function () { prompt('Copy your build:', text); });
+    } else { prompt('Copy your build:', text); }
+  });
+
+  /* ---------- boot ---------- */
+  function init() {
+    var params = new URLSearchParams(location.search || '');
+    var saved = loadSaved();
+    Promise.all([
+      window.TV.getJSONParts('data/site/warframes', 2),
+      window.TV.getJSONParts('data/site/weapons', 3),
+      window.TV.getJSONParts('data/site/mods', 9)
+    ]).then(function (r) {
+      DATA.frames = r[0];
+      DATA.weapons = r[1].filter(function (w) { return w.totalDamage > 0; });
+      /* the Vault lists most mods 2-3 times with different values —
+         dedupe to one resolved entry per name (see js/mod-builder.js) */
+      DATA.mods = B.dedupeMods(r[2]);
+      $('mb-frame-count').textContent = '(' + DATA.frames.length + ' in the Vault)';
+      $('mb-weapon-count').textContent = '(' + DATA.weapons.length + ' with base damage)';
+      $('mb-frame').innerHTML = '<option value="">— Pick a Warframe —</option>' +
+        DATA.frames.map(function (f) { return '<option>' + esc(f.name) + '</option>'; }).join('');
+      $('mb-weapon').innerHTML = '<option value="">— Pick a weapon —</option>' +
+        DATA.weapons.map(function (w) { return '<option>' + esc(w.name) + '</option>'; }).join('');
+      var frameName = params.get('frame') || (saved && saved.frame);
+      var weaponName = params.get('weapon') || (saved && saved.weapon);
+      if (frameName) {
+        var f = DATA.frames.filter(function (x) { return x.name === frameName; })[0];
+        if (f) { state.frame = f; $('mb-frame').value = f.name; }
+      }
+      if (weaponName) {
+        var w = DATA.weapons.filter(function (x) { return x.name === weaponName; })[0];
+        if (w) { state.weapon = w; $('mb-weapon').value = w.name; }
+      }
+      if (saved) {
+        if (saved.faction) { state.faction = saved.faction; $('mb-faction').value = saved.faction; }
+        if (saved.mode) setMode(saved.mode);
+        (saved.frameMods || []).forEach(function (n, i) {
+          if (n) { var m = DATA.mods.filter(function (x) { return x.name === n; })[0]; if (m) state.frameMods[i] = m; }
+        });
+        (saved.weaponMods || []).forEach(function (n, i) {
+          if (n) { var m = DATA.mods.filter(function (x) { return x.name === n; })[0]; if (m) state.weaponMods[i] = m; }
+        });
+      }
+      if (!state.frame) state.frame = DATA.frames.filter(function (x) { return x.name === 'Excalibur'; })[0] || DATA.frames[0];
+      if (state.frame) $('mb-frame').value = state.frame.name;
+      renderAll();
+      document.getElementById('related').innerHTML = window.TV.relatedLinks('Keep going', [
+        { label: 'Mod Mixer', sub: 'Slot mods yourself, check capacity', url: 'mixer.html' },
+        { label: 'Builds', sub: 'Ready-made setups that actually work', url: 'builds.html' },
+        { label: 'Damage Bible', sub: 'Damage types, factions, and the Steel Path meta', url: 'damage.html' },
+        { label: 'Mods database', sub: 'Every mod, what it does, where to farm it', url: 'mods.html' }
+      ]);
+    }).catch(function () {
+      $('mb-gauge-stats').innerHTML = '<p class="muted">Could not load the Vault data. Check your connection and reload.</p>';
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}</script>
+<script src="js/pwa-install.js?v=2.24.47"></script>
+<script src="js/ui-fx.js?v=2.24.47"></script>
+<script src="js/mentor.js?v=2.24.47"></script>
+<script src="js/holidays.js?v=2.24.47"></script>
+<script src="js/firebase-config.js?v=2.24.47"></script>
+<script src="js/chat.js?v=2.24.47"></script>
+<script src="js/chat-panel.js?v=2.24.47"></script>
+<script src="js/update-notify.js?v=2.24.47"></script>
+<script src="js/whats-new.js?v=2.24.47"></script>
+</body>
+</html>

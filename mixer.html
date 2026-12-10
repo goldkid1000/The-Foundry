@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mod Mixer — The Foundry</title>
 <meta name="description" content="Mix your own Warframe build: pick a warframe or weapon, slot real mods yourself, check capacity and elements, then copy the build.">
-<link rel="stylesheet" href="css/style.css?v=2.24.46">
+<link rel="stylesheet" href="css/style.css?v=2.24.47">
 <link rel="icon" href="images/favicon-32.png" type="image/png">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#141110">
@@ -27,7 +27,7 @@
 <main id="main">
 <div id="breadcrumbs"></div>
 <h1>Mod Mixer</h1>
-<div class="notice"><b>Mix your own build.</b> Pick a warframe or weapon, then slot mods yourself — every mod comes from the Vault's real mod list, nothing invented. Capacity uses live drain data, and elements combine in slot order the way the game pairs them. When the build fits, copy it and slot it in your Arsenal in the same order.</div>
+<div class="notice"><b>Mix your own build.</b> Pick a warframe or weapon, then slot mods yourself — every mod comes from the Vault's real mod list, nothing invented. Capacity uses live drain data, and elements combine in slot order the way the game pairs them. When the build fits, copy it and slot it in your Arsenal in the same order. Want the damage numbers too? The <a href="mod-builder.html">🎯 Mod Builder</a> shows what your mods actually hit for, normal vs Steel Path.</div>
 <p class="muted small">Honest limits, stated up front: capacity assumes a max-rank item and checks live drain data (warframestat.us) — if a drain can't be fetched, the check says so instead of guessing. Modded stat totals are NOT shown yet: the Vault's mod lines don't carry verified max-rank values (its Serration line says +40%, the real max is +165%), so totals computed from them would be wrong numbers. Capacity + elements + the build itself are real. Rivens are left out — their stats are rolled per weapon, so they can't be planned from a list. Exilus is not in this version.</p>
 
 <h2>1. Pick your item</h2>
@@ -58,20 +58,22 @@
 </div>
 <nav id="tabbar"></nav>
 <footer id="site-footer"></footer>
-<script src="js/app.js?v=2.24.46"></script>
-<script src="js/presence.js?v=2.24.46"></script>
-<script src="js/vaulty-social.js?v=2.24.46"></script>
-<script src="js/ai-fallback.js?v=2.24.46"></script>
-<script src="js/vaulty-live.js?v=2.24.46"></script>
-<script src="js/vaulty-watch.js?v=2.24.46"></script>
-<script src="js/vaulty-memory.js?v=2.24.46"></script>
-<script src="js/vaulty-learn.js?v=2.24.46"></script>
-<script src="js/vaulty-research.js?v=2.24.46"></script>
-<script src="js/vaulty-workshop.js?v=2.24.46"></script>
-<script src="js/vaulty-chips.js?v=2.24.46"></script>
-<script src="js/vaulty-voice.js?v=2.24.46"></script>
-<script src="js/ai.js?v=2.24.46"></script>
-<script src="js/mixer.js?v=2.24.46"></script>
+<script src="js/app.js?v=2.24.47"></script>
+<script src="js/presence.js?v=2.24.47"></script>
+<script src="js/vaulty-social.js?v=2.24.47"></script>
+<script src="js/ai-fallback.js?v=2.24.47"></script>
+<script src="js/mod-builder.js?v=2.24.47"></script>
+<script src="js/ai-builder.js?v=2.24.47"></script>
+<script src="js/vaulty-live.js?v=2.24.47"></script>
+<script src="js/vaulty-watch.js?v=2.24.47"></script>
+<script src="js/vaulty-memory.js?v=2.24.47"></script>
+<script src="js/vaulty-learn.js?v=2.24.47"></script>
+<script src="js/vaulty-research.js?v=2.24.47"></script>
+<script src="js/vaulty-workshop.js?v=2.24.47"></script>
+<script src="js/vaulty-chips.js?v=2.24.47"></script>
+<script src="js/vaulty-voice.js?v=2.24.47"></script>
+<script src="js/ai.js?v=2.24.47"></script>
+<script src="js/mixer.js?v=2.24.47"></script>
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}</script>
 </body>
 </html>
