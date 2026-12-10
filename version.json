@@ -1,8 +1,13 @@
 {
- "version": "2.24.47",
+ "version": "2.24.48",
  "updated": "2026-12-09",
  "notify": true,
  "notes": [
+  "🎯 MOD MIXER — DAMAGE NUMBERS AT LAST: the mixer now shows real damage — per shot, DPS, crit, status, multishot, faction — normal vs Steel Path with the same animated gauge as the Mod Builder, plus modded Warframe stats and effective health. Ability damage is still never guessed, and anything the numbers don't count is listed per build.",
+  "🔣 FOCUS SCHOOL SYMBOLS IN THE MIXER: every polarity now shows its own drawn mark — Madurai cloud, Naramon tree, Unairu mountain, Vazarin wave, Zenurik crystal — on slot buttons, mod badges and the mixer legend, and on the Focus school cards. These are original Vault-drawn marks inspired by the schools, not official Warframe artwork, and the tints are the Vault's own, not the official school colors. Tap a polarity button to pick from all eight instead of cycling.",
+  "🐛 CAPACITY RULES FIXED: a mod in a mismatched-polarity slot now costs +25% drain (rounded mathematically) — the mixer used to charge the listed drain — and a mismatched aura or stance now gives 80% of its capacity bonus, rounded down (a 9-drain aura gives 7, not 9). Both rules are from the official Mods Guide and the wiki.",
+  "🛡 SET BONUSES + DUPLICATE GUARD: slotted set mods now show their set bonus (Augur, Gladiator, Vigilante, Hunter, Mecha — the five sets with documented per-level bonuses); other sets say so instead of inventing a number. The same mod can no longer be slotted twice in one build.",
+  "📱 MIXER POLISH: the mod picker no longer rebuilds and re-focuses on every keystroke (search is debounced, the list alone updates), the capacity verdict (fits / over by N / drain unknown) sits right next to the number, and the layout fits 390px phones.",
   "🎯 MOD BUILDER — NEW PAGE: pick any of the 123 Warframes and any weapon, slot real mods from the Vault, and see the real damage — per shot, DPS, crit, status, multishot, faction — normal vs Steel Path, with an animated damage gauge. Ability stats (Strength/Duration/Range/Efficiency) are shown; ability damage is never guessed, because the Vault has no base ability damage numbers.",
   "💬 VAULT GUIDE ANSWERS FROM REAL DATA: “what mods should I put on X” is now answered from the Mod Builder's computed numbers — the highest-damage mod combos the builder can actually measure — with a one-tap link to open them in the builder.",
   "🐛 CHAT RETRY FIX: if the chat backend failed to load, the Retry button could never work — the failed connection was cached forever. A retry now genuinely reconnects.",

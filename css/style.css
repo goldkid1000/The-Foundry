@@ -44,7 +44,7 @@ p{margin:.6em 0}
   transition:border-color .12s,filter .12s}
 .btn:hover{border-color:var(--accent);text-decoration:none}
 .btn:active{filter:brightness(1.15)}
-.btn.primary{background:linear-gradient(135deg,#0090b8,#00d2ff);border:none;color:#04121a}
+.btn.primary{background:linear-gradient(135deg,#c2410c,#ff6b1a 55%,#ff9a3d);border:none;color:#1a0d04}
 .btn.warn{background:#3a1420;border-color:var(--red);color:#ffb3c1}
 .btn.small{padding:6px 12px;font-size:.85rem}
 .btn.ghost{background:transparent;color:var(--muted)}
@@ -107,7 +107,7 @@ a.card:hover{border-color:var(--accent);text-decoration:none;transform:translate
   color:var(--muted);cursor:pointer;font-size:.9rem;font-weight:600;
   flex:0 0 auto;width:auto;max-width:none;white-space:nowrap}
 .chip.active{background:var(--accent-dim);color:#fff;border-color:var(--accent);
-  box-shadow:0 0 14px rgba(0,210,255,.35)}
+  box-shadow:0 0 14px rgba(255,107,26,.45)}
 /* grouped filters (builds page) */
 #b-filters{margin:14px 0}
 .filter-group{margin:10px 0}
@@ -391,19 +391,19 @@ a.card:hover, a.video-card:hover{
 
 /* ---------- buttons: energy pulse ---------- */
 .btn{transition:border-color .15s ease, filter .15s ease, box-shadow .2s ease, transform .15s ease}
-.btn:hover{border-color:var(--accent);box-shadow:0 0 14px rgba(0,210,255,.35);text-decoration:none}
+.btn:hover{border-color:var(--accent);box-shadow:0 0 14px rgba(255,107,26,.35);text-decoration:none}
 .btn:active{transform:scale(.97)}
-.btn.primary{position:relative;overflow:hidden;box-shadow:0 2px 14px rgba(0,210,255,.25)}
+.btn.primary{position:relative;overflow:hidden;box-shadow:0 2px 14px rgba(255,107,26,.35)}
 .btn.primary::after{
   content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;
   background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);
   transform:skewX(-20deg);transition:left .55s ease;pointer-events:none;
 }
-.btn.primary:hover{box-shadow:0 0 22px rgba(0,210,255,.55);filter:brightness(1.08)}
+.btn.primary:hover{box-shadow:0 0 22px rgba(255,107,26,.55);filter:brightness(1.08)}
 .btn.primary:hover::after{left:130%}
 .chip{transition:border-color .15s ease, box-shadow .2s ease, color .15s ease, transform .15s ease}
-.chip:hover{border-color:var(--accent);color:var(--text);box-shadow:0 0 12px rgba(0,210,255,.28);transform:translateY(-1px)}
-.chip.active{box-shadow:0 0 14px rgba(0,210,255,.4)}
+.chip:hover{border-color:var(--accent);color:var(--text);box-shadow:0 0 12px rgba(255,107,26,.3);transform:translateY(-1px)}
+.chip.active{box-shadow:0 0 14px rgba(255,107,26,.45)}
 
 /* ---------- header: gold energy trim + glowing logo ---------- */
 #site-header::after{
@@ -422,9 +422,9 @@ a.card:hover, a.video-card:hover{
 }
 #sidebar nav a:hover::before,#sidebar nav a.active::before{transform:scaleY(1)}
 #sidebar nav a.active{border-left-color:transparent}
-#sidebar nav a.active{color:var(--accent);text-shadow:0 0 12px rgba(0,210,255,.5)}
+#sidebar nav a.active{color:var(--accent);text-shadow:0 0 12px rgba(255,107,26,.5)}
 #tabbar a{transition:color .15s ease, text-shadow .2s ease}
-#tabbar a.active{text-shadow:0 0 12px rgba(0,210,255,.8)}
+#tabbar a.active{text-shadow:0 0 12px rgba(255,107,26,.85)}
 
 /* ---------- page titles: Warframe void-gradient (static for comfortable reading) ---------- */
 main > h1{
@@ -1218,11 +1218,11 @@ body.tv-chat-lock { overflow: hidden; }
   #tabbar a .ti{font-size:1.55rem;margin-bottom:2px}
   #tabbar a.active{
     color:#fff;
-    background:linear-gradient(135deg,rgba(0,144,184,.55),rgba(0,210,255,.35));
-    box-shadow:0 0 18px rgba(0,210,255,.45),
-      inset 0 0 0 1px rgba(0,210,255,.55),
+    background:linear-gradient(135deg,rgba(163,61,10,.6),rgba(255,107,26,.35));
+    box-shadow:0 0 18px rgba(255,107,26,.45),
+      inset 0 0 0 1px rgba(255,107,26,.55),
       inset 0 1px 0 rgba(255,255,255,.18);
-    text-shadow:0 0 12px rgba(0,210,255,.9);
+    text-shadow:0 0 12px rgba(255,107,26,.9);
   }
   #tabbar a.active::after{display:none}  /* pill replaces the old top bar */
   #tabbar a:active{transform:scale(.94)}
@@ -1859,12 +1859,12 @@ p{margin:.65em 0}
   box-shadow:inset 0 1px 0 var(--v4-hi-soft);
 }
 .btn.primary{
-  background:linear-gradient(135deg,#0093c4 0%,#00c8f5 55%,#5ee6ff 100%);
-  color:#03222e;
-  box-shadow:0 5px 20px rgba(0,210,255,.38), inset 0 1px 0 rgba(255,255,255,.45), inset 0 -2px 6px rgba(0,60,90,.35);
+  background:linear-gradient(135deg,#c2410c 0%,#ff6b1a 55%,#ff9a3d 100%);
+  color:#1a0d04;
+  box-shadow:0 5px 20px rgba(255,107,26,.38), inset 0 1px 0 rgba(255,255,255,.45), inset 0 -2px 6px rgba(60,20,0,.35);
   text-shadow:none;
 }
-.btn.primary:hover{filter:brightness(1.07);box-shadow:0 7px 26px rgba(0,210,255,.5), inset 0 1px 0 rgba(255,255,255,.45)}
+.btn.primary:hover{filter:brightness(1.07);box-shadow:0 7px 26px rgba(255,107,26,.5), inset 0 1px 0 rgba(255,255,255,.45)}
 .btn:not(.primary){background:linear-gradient(180deg,#1b2534,#141c29)}
 .btn.small{border-radius:9px}
 
@@ -1947,7 +1947,7 @@ main > h2::after{
 }
 #sidebar nav a{border-radius:10px;font-weight:600}
 #sidebar nav a:hover{background:rgba(0,210,255,.07)}
-#sidebar nav a.active{background:rgba(0,210,255,.12)}
+#sidebar nav a.active{background:rgba(255,107,26,.12)}
 #sidebar .nav-label{color:#7d8ea3}
 
 /* ---------- tabbar: refined ---------- */
@@ -2903,4 +2903,206 @@ input:focus-visible,textarea:focus-visible,a:focus-visible{
 }
 @media (prefers-reduced-motion: reduce){
   a.card:hover,a.video-card:hover{transform:none}
+}
+
+/* ---------- v2.24.48: Mod Mixer (additive, namespaced .mix-*) ----------
+   Moved here from mixer.html's page-local <style> plus the new
+   polarity symbols, verdict pill, picker, damage gauge and legend.
+   The gauge itself reuses the v2.24.47 .mb-gauge classes. */
+.mix-slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:8px;}
+.mix-slot{border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px;background:rgba(255,255,255,.03);position:relative;}
+.mix-slot-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;}
+.mix-capnum{font-size:28px;font-weight:700;margin:4px 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.mix-row{display:flex;gap:8px;flex-wrap:wrap;}
+.mix-fam-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;}
+.mix-picker-bar{margin-top:8px;align-items:center;}
+.mix-plist{margin-top:8px;}
+.mix-potato-label{display:block;margin:8px 0;}
+.mix-selected{border-color:#f5c518;}
+.mix-over{color:#f87171;}
+.mix-warn{color:#fbbf24;}
+/* Capacity verdict pill — sits next to the big number. */
+.mix-verdict{display:inline-block;font-size:.85rem;font-weight:700;padding:3px 10px;border-radius:999px;vertical-align:middle;}
+.mix-verdict-fits{background:rgba(62,207,142,.18);color:#3ecf8e;border:1px solid rgba(62,207,142,.5);}
+.mix-verdict-over{background:rgba(248,113,113,.15);color:#f87171;border:1px solid rgba(248,113,113,.55);}
+.mix-verdict-unknown{background:rgba(251,191,36,.14);color:#fbbf24;border:1px solid rgba(251,191,36,.5);}
+/* Polarity symbol + name badge. */
+.mix-pol-badge{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;}
+.mix-pol-svg{flex-shrink:0;vertical-align:-3px;}
+.mix-pol{display:inline-flex;align-items:center;}
+/* Polarity picker popover (one per slot card). */
+.mix-pol-pop{position:absolute;z-index:20;top:44px;right:8px;left:8px;background:#171d29;border:1px solid var(--border);border-radius:10px;padding:8px;box-shadow:0 10px 30px rgba(0,0,0,.55);}
+.mix-pol-opt{display:flex;width:100%;text-align:left;padding:7px 8px;border-radius:8px;border:1px solid transparent;background:transparent;color:var(--text);cursor:pointer;font-size:.92rem;}
+.mix-pol-opt:hover{border-color:var(--accent);}
+.mix-pol-opt-sel{border-color:var(--accent);background:rgba(255,107,26,.1);}
+.mix-pol-cycle{color:var(--muted);}
+.mix-pol-note{margin:6px 4px 2px;}
+/* Damage block: mode toggle + gauge reuse .mb-gauge. */
+.mix-dmg-toggle{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0 10px;}
+.mix-mode-on{border-color:var(--accent) !important;background:rgba(255,107,26,.14);}
+.mix-limits-list{margin:6px 0;padding-left:20px;}
+.mix-limits-list li{margin:3px 0;}
+/* Legend on the mixer page + step hierarchy. */
+.mix-legend p{margin:5px 0;}
+.mix-step{margin-top:22px;}
+#mix-damage,#mix-sets,#mix-limits{margin-top:14px;}
+#mix-damage h3,#mix-sets h3,#mix-limits h3{margin-bottom:4px;}
+/* Focus school cards carry the same marks. */
+.f-school-mark{display:inline-flex;vertical-align:-3px;margin-right:6px;}
+@media (max-width:600px){
+  .mix-slots{grid-template-columns:1fr;}
+  .mix-capnum{font-size:24px;}
+  .mix-pol-pop{left:0;right:0;}
+}
+@media (prefers-reduced-motion: reduce){
+  .mix-pol-opt,.mix-verdict{transition:none;}
+}
+
+/* ==================================================================
+   v2.24.48: FULL-APP UI PASS — third Ember Forge pass.
+   Additive only: nothing below removes or renames an existing
+   selector, so every data view, the mod builder and the mixer keep
+   working. Cyan stays inside Vaulty/AI only (see the v2.24.46
+   accent rule). This block is the final word in the cascade, so
+   the rules here settle the leftovers the earlier layers never
+   cleared: the cyan primary button, the cyan active-nav glows,
+   the scattered phone breakpoints, the heading and card systems.
+   No new animation is introduced here; the reduced-motion guard
+   at the end covers the hover transitions this block touches.
+   ================================================================== */
+
+/* ---------- 1. Primary button + active-nav glows: ember, finally ----------
+   The base rules (lines ~47, ~394-406, ~425-427) and the v4 layer
+   (~1861) were rewritten to ember in this pass; these final guards
+   make the rendered result ember even where a later layer re-declares
+   a shadow. Vaulty/AI cyan (#vault-ai-btn, .vbc-*, #tv-ptr.ready)
+   is deliberately NOT touched. */
+.btn.primary{
+  background:linear-gradient(135deg,#c2410c,#ff6b1a 55%,#ff9a3d);
+  color:#1a0d04;border:none;
+  box-shadow:0 2px 16px rgba(255,107,26,.35), inset 0 1px 0 rgba(255,255,255,.35);
+}
+.btn.primary:hover{box-shadow:0 0 26px rgba(255,107,26,.6);filter:brightness(1.08)}
+.btn:hover{box-shadow:0 0 14px rgba(255,107,26,.35)}
+.chip:hover{box-shadow:0 0 12px rgba(255,107,26,.3)}
+.chip.active{box-shadow:0 0 14px rgba(255,107,26,.45)}
+#sidebar nav a.active{text-shadow:0 0 12px rgba(255,107,26,.5)}
+#tabbar a.active{text-shadow:0 0 12px rgba(255,107,26,.85)}
+
+/* ---------- 2. Heading hierarchy ----------
+   h2 already has the ember left bar (v2.24.47 §3). h1 gets the same
+   language as a short ember bar under the title (the forge gradient
+   text stays); h3 gets a smaller ember tick. No heading text changes. */
+main > h1{padding-bottom:.3em}
+main > h1::after{
+  content:"";display:block;height:3px;width:84px;margin-top:10px;border-radius:3px;
+  background:linear-gradient(90deg,var(--accent),transparent);
+  box-shadow:0 0 10px rgba(255,107,26,.6);
+}
+main > h3,.detail-box > h3{
+  padding-left:10px;border-left:3px solid rgba(255,107,26,.6);
+}
+.detail-box > h3{color:#ffe1c2}
+/* Stepped pages: the mixer steps read as steps, and the Focus
+   sections get breathing room after the school cards. */
+.mix-step{margin-top:28px;padding-top:14px;border-top:1px solid rgba(255,107,26,.25)}
+body[data-page="focus"] main > h2{margin-top:1.6em}
+
+/* ---------- 3. One card system ----------
+   .card, .list-item, .panel and .detail-box now share one look:
+   same padding, radius, background and shadow. .panel keeps its
+   warm top edge (v2.24.47 §4) as its one distinguishing feature.
+   .video-card keeps its own media structure and is untouched.
+   (Supersedes the ≤767px .card padding 22px 20px from the older
+   "native app feel" layer — cards are 18px everywhere now.) */
+.card,.list-item,.panel,.detail-box{
+  padding:18px;border-radius:var(--radius);
+  background:linear-gradient(165deg,var(--card2),var(--card) 55%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05), 0 6px 18px rgba(0,0,0,.35);
+}
+.panel{
+  border-top:2px solid rgba(255,107,26,.45);
+  box-shadow:0 10px 28px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.05);
+}
+.card:focus-visible,.list-item:focus-visible,.panel:focus-visible,.detail-box:focus-visible{
+  clip-path:none;border-radius:var(--radius);
+  outline:2px solid var(--accent);outline-offset:2px;
+}
+
+/* ---------- 4. Badges: one set of metrics, kept color variants ----------
+   .badge and .popular-badge were near-duplicates with different
+   letter-spacing/casing; they now share the base. Chips stay the
+   interactive filter control — badges are labels, chips are buttons. */
+.badge,.popular-badge{
+  display:inline-block;font-size:.72rem;font-weight:700;padding:3px 10px;
+  border-radius:999px;text-transform:uppercase;letter-spacing:.5px;margin:2px 4px 2px 0;
+}
+/* Mixer legend tints as classes (moved off inline style="color:…").
+   Values mirror MX.POLARITY_SYMBOLS tints in js/mixer.js — the map
+   stays the single source for the JS-rendered marks. */
+.mix-tint-madurai{color:#f0703c}
+.mix-tint-vazarin{color:#4aa3ff}
+.mix-tint-naramon{color:#3ecf8e}
+.mix-tint-zenurik{color:#b78cff}
+.mix-tint-unairu{color:#d9a441}
+.mix-tint-penjaga{color:#c9d4de}
+.mix-tint-umbra{color:#c93a4e}
+.mix-tint-universal{color:#9aa7b4}
+
+/* ---------- 5. Sidebar vs tab bar: tidy, not rebuilt ----------
+   All 33 sidebar links stay; the tab bar stays 6 tabs with More
+   linking to index.html#sections. One canonical active-tab look
+   (ember gradient + #ffb37a) so the v2.16 / v2.24.47 layers agree. */
+#tabbar a.active{
+  background:linear-gradient(135deg,rgba(163,61,10,.6),rgba(255,107,26,.35));
+  color:#ffb37a;
+}
+#sidebar nav a.active{
+  background:linear-gradient(90deg,rgba(255,107,26,.22),rgba(255,107,26,.06));
+  color:#ffb37a;
+}
+
+/* ---------- 6. Gauges + symbols: one ember accent ----------
+   The Mod Builder gauge, the mixer gauge (which reuses .mb-gauge)
+   and the Focus/mixer marks share the same accent and panel
+   treatment. The arc was already #ff6b1a; this pins it to the
+   theme token so the three can never drift apart. */
+.mb-gauge-arc{stroke:var(--accent)}
+.mix-pol-badge,.f-school-mark{display:inline-flex;align-items:center;gap:5px}
+
+/* ---------- 7. Inline styles moved to classes (mixer / builder / focus) ---------- */
+.mb-note{margin:4px 0 0}
+.mb-btn-row{display:flex;gap:8px;flex-wrap:wrap}
+.mb-actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.f-augment{color:var(--gold)}
+
+/* ---------- 8. Phones: ONE canonical rule set (≤767px) ----------
+   This block is the last word on phone spacing. It settles the
+   scattered rules it supersedes (all still in the file — the values
+   here win by source order):
+   - ≤900px hover:none: main 14px sides / 110px bottom (line ~203)
+   - ≤767px "native app feel": main 16px 14px 140px (line ~1264)
+   - forge §13 ≤1023.5px: main 14px sides (line ~2540)
+   - v2.13.5 ≤600px: main 16px sides (line ~2569)
+   - v2.16 ≤767px: main 16px 14px 190px (line ~2595)
+   - ≤380px: main 12px 10px 110px (line ~762)
+   Phone spacing is now: 16px side gutters, 190px bottom clearance
+   for the floating tab bar + Vaulty/chat buttons. The hero keeps its
+   edge-to-edge bleed with -16px margins to match the new gutters.
+   The active tab keeps no text-shadow on phones (v2.24.46 choice). */
+@media (max-width:767px){
+  main{padding:16px 16px 190px}
+  section{margin-bottom:24px}
+  .card-grid,.video-grid{grid-template-columns:1fr}
+  .card,.list-item,.panel,.detail-box{min-width:0}
+  .tv-hero{margin-left:-16px;margin-right:-16px}
+  #tabbar a.active{text-shadow:none;box-shadow:none}
+}
+
+/* ---------- 9. Reduced motion: this pass adds no animation ----------
+   No new keyframes or transitions are introduced above; this guard
+   keeps the hover transitions the unified cards inherit from the
+   base layer static for reduced-motion users. */
+@media (prefers-reduced-motion: reduce){
+  .card,.list-item,.panel,.detail-box,.btn.primary,.chip.active{transition:none}
 }

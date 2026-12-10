@@ -1,4 +1,4 @@
-/* v2.24.47 fixtures: RELEASE STAMPS.
+/* v2.24.48 fixtures: RELEASE STAMPS.
    The release convention (js/update-notify.js): root version.json,
    data/site/version.json, TV_BUILD_VERSION in js/update-notify.js,
    the BAKED stamp in index.html, sw.js CACHE_NAME, and all HTML ?v=
@@ -12,8 +12,8 @@ const path = require('path');
 const { execSync } = require('child_process');
 
 const ROOT = path.join(__dirname, '..', '..');
-const VER = '2.24.47';
-const OLD = '2.24.46';
+const VER = '2.24.48';
+const OLD = '2.24.47';
 
 let pass = 0, fail = 0;
 const failures = [];
@@ -25,8 +25,8 @@ const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
 
 const rootVer = JSON.parse(read('version.json'));
 check('V1: root version.json reads ' + VER, rootVer.version === VER, String(rootVer.version));
-check('V2: root version.json notes lead with the Mod Builder (headline feature)',
-  Array.isArray(rootVer.notes) && rootVer.notes.length > 0 && rootVer.notes[0].indexOf('MOD BUILDER') !== -1);
+check('V2: root version.json notes lead with the Mod Mixer damage work (headline feature)',
+  Array.isArray(rootVer.notes) && rootVer.notes.length > 0 && rootVer.notes[0].indexOf('MOD MIXER') !== -1);
 const siteVer = JSON.parse(read('data/site/version.json'));
 check('V3: data/site/version.json reads ' + VER, siteVer.version === VER, String(siteVer.version));
 check('V4: update-notify.js TV_BUILD_VERSION is ' + VER,

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mod Mixer — The Foundry</title>
 <meta name="description" content="Mix your own Warframe build: pick a warframe or weapon, slot real mods yourself, check capacity and elements, then copy the build.">
-<link rel="stylesheet" href="css/style.css?v=2.24.47">
+<link rel="stylesheet" href="css/style.css?v=2.24.48">
 <link rel="icon" href="images/favicon-32.png" type="image/png">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#141110">
@@ -13,12 +13,6 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="The Foundry">
-<style>
-.mix-slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:8px;}
-.mix-slot{border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px;background:rgba(255,255,255,.03);}
-.mix-slot-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;}
-.mix-capnum{font-size:28px;font-weight:700;margin:4px 0;}
-</style>
 </head>
 <body data-page="mixer" data-crumb="Home,Mod Mixer">
 <div id="site-header"></div>
@@ -28,11 +22,11 @@
 <div id="breadcrumbs"></div>
 <h1>Mod Mixer</h1>
 <div class="notice"><b>Mix your own build.</b> Pick a warframe or weapon, then slot mods yourself — every mod comes from the Vault's real mod list, nothing invented. Capacity uses live drain data, and elements combine in slot order the way the game pairs them. When the build fits, copy it and slot it in your Arsenal in the same order. Want the damage numbers too? The <a href="mod-builder.html">🎯 Mod Builder</a> shows what your mods actually hit for, normal vs Steel Path.</div>
-<p class="muted small">Honest limits, stated up front: capacity assumes a max-rank item and checks live drain data (warframestat.us) — if a drain can't be fetched, the check says so instead of guessing. Modded stat totals are NOT shown yet: the Vault's mod lines don't carry verified max-rank values (its Serration line says +40%, the real max is +165%), so totals computed from them would be wrong numbers. Capacity + elements + the build itself are real. Rivens are left out — their stats are rolled per weapon, so they can't be planned from a list. Exilus is not in this version.</p>
+<p class="muted small">Honest limits, stated up front: capacity assumes a max-rank item and checks live drain data (warframestat.us) — if a drain can't be fetched, the check says so instead of guessing. Damage and modded stats are computed by the Mod Builder engine from your mods' names (the Vault lists most mods 2–3 times with different values, so the engine picks the verified max-rank entry). Elemental damage is approximate — the Vault stores total damage only, not the split between damage types — and ability damage is never computed. The "What this build doesn't count" section under the damage numbers lists exactly which of your slotted mods aren't counted, and why. Rivens are left out — their stats are rolled per weapon, so they can't be planned from a list. Exilus is not in this version.</p>
 
-<h2>1. Pick your item</h2>
+<h2 class="mix-step">1. Pick your item</h2>
 <div class="field"><input id="mix-q" type="search" placeholder="Search warframes & weapons…"></div>
-<div class="field" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+<div class="field mix-fam-row">
   <button class="btn small" data-mixfam="all">All</button>
   <button class="btn small" data-mixfam="warframe">Warframes</button>
   <button class="btn small" data-mixfam="primary">Primary</button>
@@ -44,36 +38,51 @@
 <div id="mix-items" class="item-list"></div>
 
 <div id="mix-builder">
-<h2>2. Mix your mods</h2>
+<h2 class="mix-step">2. Mix your mods</h2>
 <div id="mix-builder-head"><p class="muted">Pick an item above to start mixing.</p></div>
 <div id="mix-cap"></div>
 <div id="mix-slots" class="mix-slots"></div>
 <div id="mix-elements"></div>
+<div id="mix-sets"></div>
+<div id="mix-damage"></div>
+<div id="mix-limits"></div>
 </div>
 
 <div id="mix-picker"></div>
-<p class="muted small">Weapon note: the Vault records no weapon subclass (rifle vs bow vs sniper), so the picker shows every mod in the weapon's family with its compat tag — check the tag before slotting. Frame augments only ever show for their own frame. Tap a slot's polarity button to cycle it: a matching polarity halves that mod's drain (rounded up), and a matching aura/stance polarity doubles the capacity bonus.</p>
+<h2 class="mix-step">Polarities — what the symbols mean</h2>
+<div class="mix-legend" id="mix-legend">
+<p><span class="mix-pol-badge"><svg class="mix-pol-svg mix-tint-madurai" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" data-motif="cloud"><g fill="currentColor"><circle cx="8.5" cy="11" r="4.5"/><circle cx="14" cy="8" r="5"/><circle cx="18" cy="12" r="3.5"/><rect x="5" y="11" width="15" height="6" rx="3"/></g></svg><span>Madurai</span></span> — damage and power</p>
+<p><span class="mix-pol-badge"><svg class="mix-pol-svg mix-tint-vazarin" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" data-motif="wave"><g fill="currentColor"><path d="M3 8.5 Q6 4.5 9 8.5 T15 8.5 T21 8.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M3 15.5 Q6 11.5 9 15.5 T15 15.5 T21 15.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></g></svg><span>Vazarin</span></span> — defense, health, armor</p>
+<p><span class="mix-pol-badge"><svg class="mix-pol-svg mix-tint-naramon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" data-motif="tree"><g fill="currentColor"><circle cx="12" cy="8.5" r="6"/><circle cx="6.5" cy="12.5" r="3"/><circle cx="17.5" cy="12.5" r="3"/><rect x="11" y="12" width="2" height="8" rx="1"/></g></svg><span>Naramon</span></span> — utility</p>
+<p><span class="mix-pol-badge"><svg class="mix-pol-svg mix-tint-zenurik" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" data-motif="crystal"><g fill="currentColor"><path d="M12 2.5 L18.5 9 L12 21.5 L5.5 9 Z"/><path d="M5.5 9 H18.5 M12 2.5 L12 21.5" fill="none" stroke="#141110" stroke-width="1"/></g></svg><span>Zenurik</span></span> — Warframe augments, some stances</p>
+<p><span class="mix-pol-badge"><svg class="mix-pol-svg mix-tint-unairu" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" data-motif="mountain"><g fill="currentColor"><path d="M2.5 20 L9.5 5.5 L13.5 13 L16.5 9 L21.5 20 Z"/></g></svg><span>Unairu</span></span> — some stances</p>
+<p><span class="mix-pol-badge"><svg class="mix-pol-svg mix-tint-penjaga" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" data-motif="shield"><g fill="currentColor"><path d="M12 2.5 L19 5.5 V11 C19 16 16 19.5 12 21.5 C8 19.5 5 16 5 11 V5.5 Z"/></g></svg><span>Penjaga</span></span> — companion and precept mods</p>
+<p><span class="mix-pol-badge"><svg class="mix-pol-svg mix-tint-umbra" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" data-motif="u-mark"><g fill="currentColor"><path d="M6 3.5 V13 a6 6 0 0 0 12 0 V3.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></g></svg><span>Umbra</span></span> — Umbra set only</p>
+<p><span class="mix-pol-badge"><svg class="mix-pol-svg mix-tint-universal" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" data-motif="ring"><g fill="currentColor"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="12" r="3"/></g></svg><span>Universal</span></span> — accepts any polarity except Umbra</p>
+<p class="muted small">These are original Vault-drawn marks inspired by the Focus school seals (Madurai cloud, Naramon tree, Unairu mountain, Vazarin wave, Zenurik crystal) — not official Warframe artwork. The tints are the Vault's own; they are not the official school colors. Tap a slot's polarity button to pick one, instead of cycling through all eight.</p>
+</div>
+<p class="muted small">Weapon note: the Vault records no weapon subclass (rifle vs bow vs sniper), so the picker shows every mod in the weapon's family with its compat tag — check the tag before slotting. Frame augments only ever show for their own frame. A matching polarity halves that mod's drain (rounded up); a mismatched polarity adds 25% (rounded mathematically); a matching aura/stance polarity doubles the capacity bonus, a mismatched one gives 80% of it, rounded down.</p>
 <div id="related"></div>
 </main>
 </div>
 <nav id="tabbar"></nav>
 <footer id="site-footer"></footer>
-<script src="js/app.js?v=2.24.47"></script>
-<script src="js/presence.js?v=2.24.47"></script>
-<script src="js/vaulty-social.js?v=2.24.47"></script>
-<script src="js/ai-fallback.js?v=2.24.47"></script>
-<script src="js/mod-builder.js?v=2.24.47"></script>
-<script src="js/ai-builder.js?v=2.24.47"></script>
-<script src="js/vaulty-live.js?v=2.24.47"></script>
-<script src="js/vaulty-watch.js?v=2.24.47"></script>
-<script src="js/vaulty-memory.js?v=2.24.47"></script>
-<script src="js/vaulty-learn.js?v=2.24.47"></script>
-<script src="js/vaulty-research.js?v=2.24.47"></script>
-<script src="js/vaulty-workshop.js?v=2.24.47"></script>
-<script src="js/vaulty-chips.js?v=2.24.47"></script>
-<script src="js/vaulty-voice.js?v=2.24.47"></script>
-<script src="js/ai.js?v=2.24.47"></script>
-<script src="js/mixer.js?v=2.24.47"></script>
+<script src="js/app.js?v=2.24.48"></script>
+<script src="js/presence.js?v=2.24.48"></script>
+<script src="js/vaulty-social.js?v=2.24.48"></script>
+<script src="js/ai-fallback.js?v=2.24.48"></script>
+<script src="js/mod-builder.js?v=2.24.48"></script>
+<script src="js/ai-builder.js?v=2.24.48"></script>
+<script src="js/vaulty-live.js?v=2.24.48"></script>
+<script src="js/vaulty-watch.js?v=2.24.48"></script>
+<script src="js/vaulty-memory.js?v=2.24.48"></script>
+<script src="js/vaulty-learn.js?v=2.24.48"></script>
+<script src="js/vaulty-research.js?v=2.24.48"></script>
+<script src="js/vaulty-workshop.js?v=2.24.48"></script>
+<script src="js/vaulty-chips.js?v=2.24.48"></script>
+<script src="js/vaulty-voice.js?v=2.24.48"></script>
+<script src="js/ai.js?v=2.24.48"></script>
+<script src="js/mixer.js?v=2.24.48"></script>
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}</script>
 </body>
 </html>
