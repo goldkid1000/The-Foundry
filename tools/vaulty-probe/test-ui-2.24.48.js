@@ -3,8 +3,8 @@
    active-nav glows, the v2.24.48 UI block, reduced-motion blocks
    still present, key ids/classes the JS needs still in the HTML,
    inline styles moved to classes, canonical phone rules, and the
-   guards (Vaulty cyan untouched, stamps rolled forward to 2.24.49 —
-   the 2.24.48 UI block itself is unchanged in 2.24.49, only the stamp
+   guards (Vaulty cyan untouched, stamps rolled forward to 2.24.50 —
+   the 2.24.48 UI block itself is unchanged in 2.24.50, only the stamp
    guard moved — GHS video still present). No DOM, no browser — reads
    files from disk.
    Usage: node tools/vaulty-probe/test-ui-2.24.48.js */
@@ -131,9 +131,9 @@ check('U26: Vaulty cyan untouched — #vault-ai-btn still cyan',
   blocksFor('#vault-ai-btn').some((b) => b.body.indexOf('#00d2ff') !== -1));
 check('U27: .vbc-copy (Vaulty/AI-adjacent) left alone',
   css.indexOf('.vbc-copy') !== -1);
-check('U28: version stamps read 2.24.49 (rolled forward from 2.24.48; the UI block itself unchanged)',
-  JSON.parse(read('version.json')).version === '2.24.49' &&
-  JSON.parse(read('data/site/version.json')).version === '2.24.49');
+check('U28: version stamps read 2.24.50 (rolled forward from 2.24.49; the UI block itself unchanged)',
+  JSON.parse(read('version.json')).version === '2.24.50' &&
+  JSON.parse(read('data/site/version.json')).version === '2.24.50');
 check('U29: GHS video 3I6fezEFOaw still in videos.json',
   read('data/site/videos.json').indexOf('3I6fezEFOaw') !== -1);
 

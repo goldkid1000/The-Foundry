@@ -1,4 +1,4 @@
-/* The Foundry — Mod Mixer (v2.24.49).
+/* The Foundry — Mod Mixer (v2.24.50).
    Pick a warframe or weapon, slot mods yourself, and see a build that is
    honest about what it knows:
    - Every mod comes from the Vault's real 1,737-mod list. Nothing invented.
@@ -196,30 +196,85 @@
   /* Mods offered for the 8 regular slots. Weapons take any compat in the
      family (the Vault records no weapon subclass, so the compat tag is
      shown and a compat filter is offered) — frames take generic mods
-     plus augments for exactly this frame, never another frame's. */
-  MX.modFitsPicker = function (mod, item, family) {
+     plus augments for exactly this frame, never another frame's.
+     With opts.all (the "Show all mods" toggle, v2.24.50) the frame
+     compat filter is lifted within the family: frames see every
+     Warframe Mod record, including other frames' augments. Riven mods
+     stay out either way — their stats are rolled per weapon and can't
+     be planned from a list. */
+  MX.modFitsPicker = function (mod, item, family, opts) {
     if (!mod || MX.isRiven(mod)) return false;
     if (mod.type !== family.modType) return false;
     if (family.kind === 'warframe') {
-      var c = mod.compat || '';
-      return c === 'WARFRAME' || c === item.name;
+      if (opts && opts.all) return true;
+      return MX.modFitsItem(mod, item, family);
     }
     return true;
+  };
+  /* The strict in-game rule: can this mod actually be equipped on
+     this item? Same as modFitsPicker without "all" — a frame takes
+     generic Warframe mods plus augments for exactly that frame; a
+     weapon takes any mod of its weapon type. Used for the honesty
+     rule in v2.24.50: a slotted mod that can't be equipped
+     contributes nothing to the numbers. */
+  MX.modFitsItem = function (mod, item, family) {
+    if (!mod || MX.isRiven(mod)) return false;
+    if (!family || mod.type !== family.modType) return false;
+    if (family.kind === 'warframe') {
+      var c = mod.compat || '';
+      return c === 'WARFRAME' || (item && c === item.name);
+    }
+    return true;
+  };
+  /* Badge for an augment made for another frame (v2.24.50): shown in
+     the picker when "Show all mods" lifts the compat filter, so a
+     Nova augment offered for Excalibur is clearly marked "Nova only".
+     Returns null for generic mods and for this frame's own augments. */
+  MX.otherFrameBadge = function (mod, item, family) {
+    if (!mod || !family || family.kind !== 'warframe') return null;
+    var c = mod.compat || '';
+    if (!c || c === 'WARFRAME') return null;
+    if (item && c === item.name) return null;
+    return c + ' only';
+  };
+  /* Plain-words note for a mod that cannot be equipped on this item
+     (v2.24.50): built from the mod's own compat tag and the item's
+     name, never a hardcoded example. Returns null when the mod fits. */
+  MX.wontFitNote = function (mod, item, family) {
+    if (!mod || !item) return null;
+    if (MX.modFitsItem(mod, item, family)) return null;
+    var c = mod.compat || '';
+    if (family && family.kind === 'warframe' && c && c !== 'WARFRAME') {
+      /* An aura mod in a regular slot: its compat tag is the slot it
+         belongs in, not a frame — say so in plain words. */
+      if (c === 'AURA') {
+        return 'This is an Aura mod — it only fits in the Aura slot, not in a regular slot on ' + item.name + '.';
+      }
+      return 'This mod is for ' + c + " — it won't fit on " + item.name + ' in the game.';
+    }
+    return 'This mod will not fit on ' + item.name + ' in the game.';
   };
   MX.auraFits = function (mod) { return !MX.isRiven(mod) && mod.compat === 'AURA'; };
   MX.stanceFits = function (mod) { return !MX.isRiven(mod) && mod.type === 'Stance Mod'; };
 
-  /* ---------- picker filtering (v2.24.49) ----------
+  /* ---------- picker filtering (v2.24.49, search widened v2.24.50) ----------
      Search text + compat + Elemental-only compose in one place, so the
      picker list and the tests share the same rule. The Elemental filter
      uses the same detection as the Elements section (MX.elementOfMod) —
      a mod counts as elemental only when its effect text carries a
-     "+N% <Element>" clause. */
+     "+N% <Element>" clause. Search matches the mod NAME, its EFFECT
+     text and its COMPAT (frame) name, all normalized — so "null star"
+     finds the Null Star augments (Neutron Star, Molecular Fission)
+     even though no mod is literally named "Null Star", and "nova"
+     finds Nova augments. */
   MX.isElementalMod = function (mod) { return !!MX.elementOfMod(mod); };
   MX.pickerFilter = function (mod, opts) {
     if (!mod) return false;
     opts = opts || {};
-    if (opts.q && norm(mod.name).indexOf(opts.q) === -1) return false;
+    if (opts.q) {
+      var hay = norm(mod.name) + ' ' + norm(mod.effect) + ' ' + norm(mod.compat);
+      if (hay.indexOf(opts.q) === -1) return false;
+    }
     if (opts.compat && opts.compat !== 'any' && mod.compat !== opts.compat) return false;
     if (opts.elemental && !MX.elementOfMod(mod)) return false;
     return true;
@@ -401,6 +456,16 @@
     var lines = [item.name + ' — Mod Mixer build'];
     if (extra && extra.mod) lines.push((extra.kind === 'aura' ? 'Aura' : 'Stance') + ': ' + extra.mod.name);
     slots.forEach(function (s, i) { lines.push((i + 1) + '. ' + (s.mod ? s.mod.name : '(empty)')); });
+    /* v2.24.50: a slotted mod that can't be equipped on this item is
+       named here too, with the same plain-words note the build shows
+       (the family is derived from the item, never assumed). */
+    var family = MX.familyFor(item);
+    (slots || []).forEach(function (s) {
+      if (s && s.mod) {
+        var note = MX.wontFitNote(s.mod, item, family);
+        if (note) lines.push(s.mod.name + ' — ' + note);
+      }
+    });
     if (cap && cap.capacity != null) lines.push('Capacity: ' + cap.used + '/' + cap.capacity + (cap.over ? ' (OVER CAPACITY)' : ''));
     return lines.join('\n');
   };
@@ -416,7 +481,7 @@
     item: null, family: null,
     slots: [], extra: null, potato: true, dmgMode: 'normal',
     drains: {}, drainLoading: {},
-    pickerTarget: null, pickerQuery: '', pickerCompat: 'any', pickerElemental: false
+    pickerTarget: null, pickerQuery: '', pickerCompat: 'any', pickerElemental: false, pickerAll: false
   };
   for (var si = 0; si < 8; si++) state.slots.push({ mod: null, pol: 'none' });
 
@@ -509,7 +574,28 @@
   }
 
   /* ---------- capacity + elements ---------- */
-  function capNow() { return MX.capacityCalc(state.slots, state.extra, state.drains, state.potato); }
+  /* One coherent rule (v2.24.50): a mod that can't be equipped on this
+     item contributes nothing to the numbers. The slot card still shows
+     it, so the user can see what they picked and remove it — but
+     damage, elements and capacity all skip it. */
+  function fittingSlotMods() {
+    if (!state.item || !state.family) return slotMods();
+    return slotMods().filter(function (m) { return MX.modFitsItem(m, state.item, state.family); });
+  }
+  function wontFitEntries() {
+    if (!state.item || !state.family) return [];
+    return slotMods().filter(function (m) { return !MX.modFitsItem(m, state.item, state.family); })
+      .map(function (m) {
+        return { mod: m.name, reason: MX.wontFitNote(m, state.item, state.family) || 'This mod will not fit on this item in the game.' };
+      });
+  }
+  function capNow() {
+    var slots = state.slots;
+    if (state.item && state.family) {
+      slots = state.slots.filter(function (s) { return !s.mod || MX.modFitsItem(s.mod, state.item, state.family); });
+    }
+    return MX.capacityCalc(slots, state.extra, state.drains, state.potato);
+  }
 
   function renderCapacity() {
     var cap = capNow(), box = $('mix-cap');
@@ -539,7 +625,11 @@
 
   function renderElements() {
     var order = [];
-    state.slots.forEach(function (s) { if (s.mod) order.push({ name: s.mod.name, element: MX.elementOfMod(s.mod) }); });
+    state.slots.forEach(function (s) {
+      if (s.mod && (!state.item || !state.family || MX.modFitsItem(s.mod, state.item, state.family))) {
+        order.push({ name: s.mod.name, element: MX.elementOfMod(s.mod) });
+      }
+    });
     if (state.extra && state.extra.mod) order.push({ name: state.extra.mod.name, element: MX.elementOfMod(state.extra.mod) });
     var groups = MX.combineElements(order);
     $('mix-elements').innerHTML = '<h3>Elements</h3>' + (groups.length ? groups.map(function (g) {
@@ -570,6 +660,12 @@
         (mod.polarity ? ' ' + MX.polBadge(mod.polarity) : '') +
         (mod.compat ? ' <span class="badge type">' + esc(mod.compat) + '</span>' : '') +
         drainBadge(mod) + '<br><span class="muted small">' + esc((mod.effect || '').slice(0, 110)) + '</span></p>';
+      /* v2.24.50: the slot still shows the mod the user picked, with a
+         plain-words note that it can't be equipped on this item — the
+         numbers below ignore it, but the choice stays visible so it
+         can be removed. */
+      var wontFit = state.item && state.family ? MX.wontFitNote(mod, state.item, state.family) : null;
+      if (wontFit) html += '<p class="mix-warn">' + esc(wontFit) + '</p>';
     } else html += '<p class="muted">Empty slot</p>';
     html += '<div class="mix-row"><button class="btn small mix-pick">Add / change</button>' +
       (mod ? '<button class="btn small mix-rm">Remove</button>' : '') + '</div></div>';
@@ -654,12 +750,19 @@
     if (state.pickerTarget === 'extra') {
       return allMods.filter(function (m) { return fam.aura ? MX.auraFits(m) : MX.stanceFits(m); });
     }
+    /* v2.24.50 "Show all mods": the compat filter is lifted within the
+       item family — frames see every Warframe Mod record, including
+       other frames' augments. For weapons this changes nothing: the
+       picker already offers any compat in the weapon family. */
+    if (state.pickerAll) {
+      return allMods.filter(function (m) { return MX.modFitsPicker(m, state.item, fam, { all: true }); });
+    }
     return allMods.filter(function (m) { return MX.modFitsPicker(m, state.item, fam); });
   }
 
   function openPicker(holder, isExtra) {
     state.pickerTarget = isExtra ? 'extra' : holder;
-    state.pickerQuery = ''; state.pickerCompat = 'any'; state.pickerElemental = false;
+    state.pickerQuery = ''; state.pickerCompat = 'any'; state.pickerElemental = false; state.pickerAll = false;
     pickerShown = MX.PICKER_PAGE;
     renderPicker();
     $('mix-picker').scrollIntoView();
@@ -688,9 +791,16 @@
       '<label class="muted small">Compat: <select id="mix-compat"><option value="any">Any compat</option>' +
       compats.map(function (c) { return '<option value="' + esc(c) + '"' + (state.pickerCompat === c ? ' selected' : '') + '>' + esc(c) + '</option>'; }).join('') +
       '</select></label> ';
+    /* v2.24.50 "Show all mods": regular-slot picker only. The aura /
+       stance pool is already complete — every aura / stance is
+       offered — so the toggle would be a no-op there; hidden when
+       pickerTarget is 'extra', the same conditional-shell pattern the
+       compat select already uses. */
+    var allBtn = state.pickerTarget === 'extra' ? '' :
+      '<button class="btn small' + (state.pickerAll ? ' mix-mode-on' : '') + '" id="mix-all" type="button" aria-pressed="' + (state.pickerAll ? 'true' : 'false') + '">Show all mods</button> ';
     box.innerHTML = '<h3>Pick a mod</h3>' +
       '<div class="field"><input id="mix-pq" type="search" placeholder="Search ' + pool.length + ' mods…" value="' + esc(state.pickerQuery) + '" autocomplete="off"></div>' +
-      '<div class="mix-row mix-picker-bar">' + compatSel +
+      '<div class="mix-row mix-picker-bar">' + compatSel + allBtn +
       '<button class="btn small' + (state.pickerElemental ? ' mix-mode-on' : '') + '" id="mix-elem" type="button" aria-pressed="' + (state.pickerElemental ? 'true' : 'false') + '">Elemental only</button> ' +
       '<button class="btn small" id="mix-pclose">Close picker</button></div>' +
       '<p id="mix-pick-msg" class="mix-warn" hidden></p>' +
@@ -710,6 +820,15 @@
       pickerShown = MX.PICKER_PAGE;
       renderPickerList();
     });
+    var ab = $('mix-all');
+    if (ab) ab.addEventListener('click', function () {
+      /* Same pattern as the Elemental toggle: only the result list
+         re-renders, so the keyboard stays up and the caret never
+         jumps. */
+      state.pickerAll = !state.pickerAll;
+      pickerShown = MX.PICKER_PAGE;
+      renderPickerList();
+    });
     $('mix-pclose').addEventListener('click', function () { state.pickerTarget = null; renderPicker(); });
     renderPickerList();
     var pq = $('mix-pq');
@@ -725,19 +844,31 @@
     var filtered = pool.filter(function (m) {
       return MX.pickerFilter(m, { q: q, compat: state.pickerCompat, elemental: state.pickerElemental });
     });
-    /* Keep the toggle's pressed look in step even when the shell was
+    /* Keep the toggles' pressed look in step even when the shell was
        built on an earlier open (the shell is built once per target). */
     var eb = $('mix-elem');
     if (eb) {
       eb.classList.toggle('mix-mode-on', state.pickerElemental);
       eb.setAttribute('aria-pressed', state.pickerElemental ? 'true' : 'false');
     }
+    var ab2 = $('mix-all');
+    if (ab2) {
+      ab2.classList.toggle('mix-mode-on', state.pickerAll);
+      ab2.setAttribute('aria-pressed', state.pickerAll ? 'true' : 'false');
+    }
+    /* v2.24.50: the "Search N mods…" placeholder counts the pool
+       actually shown (compatible pool vs all-mods pool). Changing the
+       placeholder attribute does not move focus or the caret. */
+    var pq = $('mix-pq');
+    if (pq) pq.setAttribute('placeholder', 'Search ' + pool.length + ' mods…');
     var cap = MX.pickerLimit(filtered.length, state.pickerElemental, pickerShown);
     var list = filtered.slice(0, cap.limit);
     listEl.innerHTML = list.map(function (m) {
+      var ob = MX.otherFrameBadge(m, state.item, state.family);
       return '<a href="#" class="list-item" data-mod="' + esc(m.name) + '"><div><h3>' + esc(m.name) +
         (m.polarity ? ' ' + MX.polBadge(m.polarity) : '') +
-        (m.compat ? ' <span class="badge type">' + esc(m.compat) + '</span>' : '') + '</h3>' +
+        (m.compat ? ' <span class="badge type">' + esc(m.compat) + '</span>' : '') +
+        (ob ? ' <span class="badge type">' + esc(ob) + '</span>' : '') + '</h3>' +
         '<p class="muted small">' + esc((m.effect || '').slice(0, 130)) + '</p></div></a>';
     }).join('') || '<p class="muted">Nothing matches.</p>';
     if (cap.more > 0) {
@@ -844,10 +975,14 @@
       box.innerHTML = '<h3>Damage</h3><p class="muted">Damage engine not loaded — reload the page.</p>';
       return;
     }
-    var mods = slotMods();
+    var mods = fittingSlotMods();
     var isFrame = state.family && state.family.kind === 'warframe';
     if (isFrame) {
       var fres = MX.buildDamage(state.item, mods, allMods, B);
+      /* v2.24.50: a slotted mod that can't be equipped is not in the
+         numbers above — it is listed here, in "What this build does
+         not count", reusing the engine's uncounted[] handling. */
+      if (fres) fres.uncounted = (fres.uncounted || []).concat(wontFitEntries());
       var base = B.computeFrame(state.item, []);
       var max = Math.max(base.effectiveHealth * 2, 1);
       var label = 'effective health';
@@ -878,7 +1013,14 @@
     var wres = MX.buildDamage(state.item, mods, allMods, B);
     if (!wres) {
       box.innerHTML = '<h3>Damage</h3><p class="muted">Damage not available for this weapon — the Vault has no base damage recorded for it (Zaw strike parts).</p>';
-      var limZ = $('mix-limits'); if (limZ) limZ.innerHTML = '';
+      var limZ = $('mix-limits');
+      if (limZ) {
+        /* v2.24.50: even with no damage numbers, a slotted mod that
+           can't be equipped is still named in the limits list. */
+        var zf = wontFitEntries();
+        if (zf.length) renderLimits({ uncounted: zf });
+        else limZ.innerHTML = '';
+      }
       return;
     }
     var nm = B.effectiveDamage(wres.avgPerShot, 'normal');
@@ -917,6 +1059,9 @@
     setMixGauge(cur.effective, maxW,
       state.dmgMode === 'steelpath' ? 'effective damage · Steel Path' : 'effective damage · normal',
       'vs ' + cur.enemy + ' · level ' + cur.level);
+    /* v2.24.50: a slotted mod that can't be equipped is not in the
+       numbers above — listed in "What this build does not count". */
+    wres.uncounted = (wres.uncounted || []).concat(wontFitEntries());
     renderLimits(wres);
   }
   /* Live honest-limits block: exactly what THIS build does not count,
