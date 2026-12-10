@@ -17,6 +17,13 @@
    Runs the mixer logic (js/mixer.js) plus the Mod Builder engine
    (js/mod-builder.js) in Node against the real data files — no DOM,
    no browser.
+   NOTE (v2.24.51 roll-forward): "Show all mods" now lifts the TYPE
+   gate entirely, not just the frame compat filter within the family
+   — the all-mods pool is every non-Riven record (1,723), so A1/A4
+   below were updated from the v2.24.50 values (455 / weapons
+   unchanged at 222) to the new ones (1,723 / weapons widen to 1,723
+   too). The rest of this file's assertions are unchanged and still
+   pin v2.24.50 behavior (search, badges, won't-fit notes, honesty).
    Usage: node tools/vaulty-probe/test-mixer-2.24.50.js */
 'use strict';
 const fs = require('fs');
@@ -117,9 +124,10 @@ check('S6: "heat" finds heat mods by effect text (Firewalker, Flame Repellent, S
     .every((n) => compatPool.filter((m) => MX.pickerFilter(m, { q: MX.norm('heat') })).some((m) => m.name === n)));
 check('S7: name search still works ("vitality" finds Vitality)',
   compatPool.filter((m) => MX.pickerFilter(m, { q: MX.norm('vitality') })).some((m) => m.name === 'Vitality'));
-check('S8: compat search works ("warframe" matches the generic WARFRAME compat tag)',
+check('S8: compat search works ("warframe" matches the generic WARFRAME compat tag) — v2.24.51: it also matches by TYPE, so Neutron Star (a Warframe Mod) now matches "warframe" too; Serration (Primary Mod, compat Rifle) still does not',
   MX.pickerFilter(modByName.get('Vitality'), { q: MX.norm('warframe') }) === true &&
-  MX.pickerFilter(neutron, { q: MX.norm('warframe') }) === false);
+  MX.pickerFilter(neutron, { q: MX.norm('warframe') }) === true &&
+  MX.pickerFilter(modByName.get('Serration'), { q: MX.norm('warframe') }) === false);
 check('S9: search composes with Elemental-only ("heat" + elemental keeps Firewalker, drops Archon Vitality)',
   (() => {
     const hits = allPool.filter((m) => MX.pickerFilter(m, { q: MX.norm('heat'), elemental: true }));
@@ -135,19 +143,19 @@ check('S10: search composes with the compat filter on weapons (Serration kept by
   })());
 
 /* ---------- 3. Show-all toggle: the pool ---------- */
-check('A1: Excalibur pool is 199 compatible mods, 455 with Show-all ON (every Warframe Mod record)',
-  compatPool.length === 199 && allPool.length === 455 &&
-  allPool.length === MODS.filter((m) => m.type === 'Warframe Mod').length);
+check('A1: Excalibur pool is 199 compatible mods, 1,723 with Show-all ON (every non-Riven record — v2.24.51 widened it from 455 Warframe Mods)',
+  compatPool.length === 199 && allPool.length === 1723 &&
+  allPool.length === MODS.filter((m) => !MX.isRiven(m)).length);
 check('A2: toggle OFF hides other frames\' augments (Neutron Star, Conductive Sphere absent)',
   !compatPool.some((m) => m.name === 'Neutron Star' || m.name === 'Molecular Fission' || m.name === 'Conductive Sphere'));
 check('A3: toggle ON shows other frames\' augments (Neutron Star, Molecular Fission, Conductive Sphere present)',
   ['Neutron Star', 'Molecular Fission', 'Conductive Sphere']
     .every((n) => allPool.some((m) => m.name === n)));
-check('A4: weapons are unchanged by Show-all (Soma Prime 222 mods either way)',
+check('A4: weapons widen with Show-all too in v2.24.51 (Soma Prime 222 compatible, 1,723 all-mods — the v2.24.50 "unchanged" claim is superseded)',
   (() => {
     const a = MODS.filter((m) => MX.modFitsPicker(m, soma, somaFamily));
     const b = MODS.filter((m) => MX.modFitsPicker(m, soma, somaFamily, { all: true }));
-    return a.length === 222 && b.length === 222;
+    return a.length === 222 && b.length === 1723;
   })());
 check('A5: Riven mods stay out of the all-mods pool',
   allPool.filter((m) => MX.isRiven(m)).length === 0 &&

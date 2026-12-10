@@ -1,4 +1,4 @@
-/* The Foundry — Mod Mixer (v2.24.50).
+/* The Foundry — Mod Mixer (v2.24.51).
    Pick a warframe or weapon, slot mods yourself, and see a build that is
    honest about what it knows:
    - Every mod comes from the Vault's real 1,737-mod list. Nothing invented.
@@ -197,16 +197,22 @@
      family (the Vault records no weapon subclass, so the compat tag is
      shown and a compat filter is offered) — frames take generic mods
      plus augments for exactly this frame, never another frame's.
-     With opts.all (the "Show all mods" toggle, v2.24.50) the frame
-     compat filter is lifted within the family: frames see every
-     Warframe Mod record, including other frames' augments. Riven mods
-     stay out either way — their stats are rolled per weapon and can't
-     be planned from a list. */
+     With opts.all (the "Show all mods" toggle, v2.24.51) the type
+     gate is lifted entirely: every non-Riven mod record in the Vault
+     is offered, whatever its type — Warframe mods on a weapon picker,
+     weapon and Companion mods on a frame picker, Stance, Aura-compat,
+     Focus Way, K-Drive, Parazon, Plexus, Necramech, Archwing and the
+     rest — each row badged with its type. The toggle never changes
+     what FITS (MX.modFitsItem is the strict in-game rule); it only
+     changes what is OFFERED, and a slotted mod that can't be equipped
+     still adds nothing to the numbers. Riven mods stay out either
+     way — their stats are rolled per weapon and can't be planned
+     from a list. */
   MX.modFitsPicker = function (mod, item, family, opts) {
     if (!mod || MX.isRiven(mod)) return false;
+    if (opts && opts.all) return true;
     if (mod.type !== family.modType) return false;
     if (family.kind === 'warframe') {
-      if (opts && opts.all) return true;
       return MX.modFitsItem(mod, item, family);
     }
     return true;
@@ -229,20 +235,63 @@
   /* Badge for an augment made for another frame (v2.24.50): shown in
      the picker when "Show all mods" lifts the compat filter, so a
      Nova augment offered for Excalibur is clearly marked "Nova only".
-     Returns null for generic mods and for this frame's own augments. */
+     Returns null for generic mods and for this frame's own augments.
+     v2.24.51: only Warframe Mods get the badge — a wrong-type mod's
+     compat tag is not a frame name ("Rifle", "Carrier"), and the type
+     badge says what it is instead. An Aura mod's compat tag is the
+     slot it belongs in, not a frame, so "AURA only" next to the "AURA"
+     badge would read redundantly — null for that too. */
   MX.otherFrameBadge = function (mod, item, family) {
     if (!mod || !family || family.kind !== 'warframe') return null;
+    if (mod.type !== family.modType) return null;
     var c = mod.compat || '';
-    if (!c || c === 'WARFRAME') return null;
+    if (!c || c === 'WARFRAME' || c === 'AURA') return null;
     if (item && c === item.name) return null;
     return c + ' only';
   };
+  /* Plain-words "what this fits on" for a mod type (v2.24.51): used
+     by the won't-fit note so a Primary mod on a frame reads as a
+     Primary mod, not as "for Rifle". Types with no plain slot phrase
+     (Focus Way, Tektolyst Artifact, Transmutation, Peculiar, Posture,
+     Railjack) return null and the note falls back to the generic
+     "does not fit" wording — never a guessed slot. */
+  MX.typeFitsOn = function (type) {
+    var map = {
+      'Primary Mod': 'primary weapons',
+      'Secondary Mod': 'secondary weapons',
+      'Melee Mod': 'melee weapons',
+      'Shotgun Mod': 'shotguns',
+      'Warframe Mod': 'Warframes',
+      'Companion Mod': 'companions',
+      'Arch-Gun Mod': 'Archguns',
+      'Arch-Melee Mod': 'Archmelee weapons',
+      'Stance Mod': 'melee weapons, in the Stance slot',
+      'Plexus Mod': 'your Railjack Plexus',
+      'Parazon Mod': 'your Parazon',
+      'Necramech Mod': 'Necramechs',
+      'K-Drive Mod': 'K-Drives',
+      'Archwing Mod': 'Archwings'
+    };
+    return map[type] || null;
+  };
   /* Plain-words note for a mod that cannot be equipped on this item
      (v2.24.50): built from the mod's own compat tag and the item's
-     name, never a hardcoded example. Returns null when the mod fits. */
+     name, never a hardcoded example. Returns null when the mod fits.
+     v2.24.51: a mod of the WRONG TYPE gets the type wording first —
+     a Primary mod on Excalibur is "a Primary mod", never "for
+     Rifle". The compat branch only runs when the type matches the
+     family (another frame's augment, or a mis-typed Warframe Mod
+     like Parry, whose compat tag says Melee). */
   MX.wontFitNote = function (mod, item, family) {
     if (!mod || !item) return null;
     if (MX.modFitsItem(mod, item, family)) return null;
+    if (family && mod.type !== family.modType) {
+      var fitsOn = MX.typeFitsOn(mod.type);
+      var label = String(mod.type || 'mod').replace(/ Mod$/, ' mod');
+      var art = /^[AEIOUaeiou]/.test(label) ? 'an' : 'a';
+      if (fitsOn) return 'This is ' + art + ' ' + label + ' — it only fits on ' + fitsOn + ', so it adds nothing on ' + item.name + '.';
+      return 'This is ' + art + ' ' + label + ' — it does not fit on ' + item.name + ' in the game.';
+    }
     var c = mod.compat || '';
     if (family && family.kind === 'warframe' && c && c !== 'WARFRAME') {
       /* An aura mod in a regular slot: its compat tag is the slot it
@@ -257,22 +306,24 @@
   MX.auraFits = function (mod) { return !MX.isRiven(mod) && mod.compat === 'AURA'; };
   MX.stanceFits = function (mod) { return !MX.isRiven(mod) && mod.type === 'Stance Mod'; };
 
-  /* ---------- picker filtering (v2.24.49, search widened v2.24.50) ----------
+  /* ---------- picker filtering (v2.24.49, search widened v2.24.50, type added v2.24.51) ----------
      Search text + compat + Elemental-only compose in one place, so the
      picker list and the tests share the same rule. The Elemental filter
      uses the same detection as the Elements section (MX.elementOfMod) —
      a mod counts as elemental only when its effect text carries a
      "+N% <Element>" clause. Search matches the mod NAME, its EFFECT
-     text and its COMPAT (frame) name, all normalized — so "null star"
-     finds the Null Star augments (Neutron Star, Molecular Fission)
-     even though no mod is literally named "Null Star", and "nova"
-     finds Nova augments. */
+     text, its COMPAT (frame) name and its TYPE, all normalized — so
+     "null star" finds the Null Star augments (Neutron Star, Molecular
+     Fission) even though no mod is literally named "Null Star", "nova"
+     finds Nova augments, and "companion" / "primary" / "melee" find
+     those mods by type (most Companion mods never say "companion" in
+     their name, effect or compat — the type is the only match). */
   MX.isElementalMod = function (mod) { return !!MX.elementOfMod(mod); };
   MX.pickerFilter = function (mod, opts) {
     if (!mod) return false;
     opts = opts || {};
     if (opts.q) {
-      var hay = norm(mod.name) + ' ' + norm(mod.effect) + ' ' + norm(mod.compat);
+      var hay = norm(mod.name) + ' ' + norm(mod.effect) + ' ' + norm(mod.compat) + ' ' + norm(mod.type);
       if (hay.indexOf(opts.q) === -1) return false;
     }
     if (opts.compat && opts.compat !== 'any' && mod.compat !== opts.compat) return false;
@@ -750,10 +801,13 @@
     if (state.pickerTarget === 'extra') {
       return allMods.filter(function (m) { return fam.aura ? MX.auraFits(m) : MX.stanceFits(m); });
     }
-    /* v2.24.50 "Show all mods": the compat filter is lifted within the
-       item family — frames see every Warframe Mod record, including
-       other frames' augments. For weapons this changes nothing: the
-       picker already offers any compat in the weapon family. */
+    /* v2.24.51 "Show all mods": the type gate is lifted entirely —
+       the pool is every non-Riven mod record in the Vault (1,723),
+       whatever its type. For frames this used to change nothing on
+       weapons in v2.24.50 (the pool was family-only either way); now
+       a weapon picker with Show-all ON offers Warframe, Companion
+       and every other type too. What FITS is unchanged — a slotted
+       wrong-type mod still adds nothing to the numbers. */
     if (state.pickerAll) {
       return allMods.filter(function (m) { return MX.modFitsPicker(m, state.item, fam, { all: true }); });
     }
@@ -840,6 +894,21 @@
     var listEl = $('mix-plist');
     if (!state.pickerTarget || !listEl) return;
     var pool = pickerPool();
+    /* v2.24.51: the compat select's options track the pool actually
+       shown — with Show-all ON the all-mods pool has 239 compats, with
+       it OFF just the compatible ones. Only the OPTIONS are rebuilt,
+       never the select element and never the search input, so focus
+       and caret stay put. A selection that no longer exists in the
+       pool resets to "Any compat". */
+    var cs2 = $('mix-compat');
+    if (cs2) {
+      var pcompats = [];
+      pool.forEach(function (m) { if (m.compat && pcompats.indexOf(m.compat) === -1) pcompats.push(m.compat); });
+      pcompats.sort();
+      if (state.pickerCompat !== 'any' && pcompats.indexOf(state.pickerCompat) === -1) state.pickerCompat = 'any';
+      cs2.innerHTML = '<option value="any">Any compat</option>' +
+        pcompats.map(function (c) { return '<option value="' + esc(c) + '"' + (state.pickerCompat === c ? ' selected' : '') + '>' + esc(c) + '</option>'; }).join('');
+    }
     var q = norm(state.pickerQuery);
     var filtered = pool.filter(function (m) {
       return MX.pickerFilter(m, { q: q, compat: state.pickerCompat, elemental: state.pickerElemental });
@@ -865,10 +934,16 @@
     var list = filtered.slice(0, cap.limit);
     listEl.innerHTML = list.map(function (m) {
       var ob = MX.otherFrameBadge(m, state.item, state.family);
+      /* v2.24.51: in the all-mods list every row is badged with its
+         type ("Primary Mod", "Companion Mod", …) so a mod offered for
+         the wrong item type is recognisable at a glance. In the
+         compatible list every row has the same type, so no badge is
+         needed there. */
+      var tb = state.pickerAll && m.type ? ' <span class="badge type">' + esc(m.type) + '</span>' : '';
       return '<a href="#" class="list-item" data-mod="' + esc(m.name) + '"><div><h3>' + esc(m.name) +
         (m.polarity ? ' ' + MX.polBadge(m.polarity) : '') +
         (m.compat ? ' <span class="badge type">' + esc(m.compat) + '</span>' : '') +
-        (ob ? ' <span class="badge type">' + esc(ob) + '</span>' : '') + '</h3>' +
+        (ob ? ' <span class="badge type">' + esc(ob) + '</span>' : '') + tb + '</h3>' +
         '<p class="muted small">' + esc((m.effect || '').slice(0, 130)) + '</p></div></a>';
     }).join('') || '<p class="muted">Nothing matches.</p>';
     if (cap.more > 0) {
@@ -954,7 +1029,12 @@
     var box = $('mix-sets');
     if (!box) return;
     if (!state.item) { box.innerHTML = ''; return; }
-    var names = slotMods().map(function (m) { return m.name; });
+    /* v2.24.51: set bonuses count only mods that can actually be
+       equipped here — a wrong-type set mod slotted through "Show all
+       mods" (e.g. Hunter Munitions, a Primary mod, on a frame) must
+       not inflate the displayed set bonus. The aura/stance slot
+       still counts: its mod fits its own slot by construction. */
+    var names = fittingSlotMods().map(function (m) { return m.name; });
     if (state.extra && state.extra.mod) names.push(state.extra.mod.name);
     var summary = MX.setSummary(names);
     if (!summary.length) { box.innerHTML = ''; return; }

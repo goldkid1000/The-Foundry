@@ -12,8 +12,8 @@ const path = require('path');
 const { execSync } = require('child_process');
 
 const ROOT = path.join(__dirname, '..', '..');
-const VER = '2.24.50';
-const OLD = '2.24.49';
+const VER = '2.24.51';
+const OLD = '2.24.50';
 
 let pass = 0, fail = 0;
 const failures = [];

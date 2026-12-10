@@ -131,9 +131,9 @@ check('U26: Vaulty cyan untouched — #vault-ai-btn still cyan',
   blocksFor('#vault-ai-btn').some((b) => b.body.indexOf('#00d2ff') !== -1));
 check('U27: .vbc-copy (Vaulty/AI-adjacent) left alone',
   css.indexOf('.vbc-copy') !== -1);
-check('U28: version stamps read 2.24.50 (rolled forward from 2.24.49; the UI block itself unchanged)',
-  JSON.parse(read('version.json')).version === '2.24.50' &&
-  JSON.parse(read('data/site/version.json')).version === '2.24.50');
+check('U28: version stamps read 2.24.51 (rolled forward from 2.24.50; the UI block itself unchanged)',
+  JSON.parse(read('version.json')).version === '2.24.51' &&
+  JSON.parse(read('data/site/version.json')).version === '2.24.51');
 check('U29: GHS video 3I6fezEFOaw still in videos.json',
   read('data/site/videos.json').indexOf('3I6fezEFOaw') !== -1);
 

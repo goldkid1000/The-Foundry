@@ -1,8 +1,10 @@
 {
- "version": "2.24.50",
+ "version": "2.24.51",
  "updated": "2026-12-10",
  "notify": true,
  "notes": [
+  "🎯 MOD MIXER — EVERY MOD IN THE PICKER: the \"Show all mods\" switch now shows every mod in the Vault — Warframe mods, all weapon types, Companion mods, Stance, Focus, K-Drive, Parazon and the rest — each one marked with its type, like \"Primary Mod\" or \"Companion Mod\". The search box looks at the mod type too, so typing \"companion\" finds Companion mods. A mod that won't fit on what you picked still adds nothing to the damage, elements, capacity or set bonus numbers, and the build says so in plain words, like \"This is a Primary mod — it only fits on primary weapons\".",
+  "📱 MIXER NOTE: Companion mods are now visible in the list, but there is still no companion picker — picking a companion and its stats is a separate step, not this version. And the 9 newest Tau mods aren't in the Vault's data yet — that's a data update, not this version.",
   "🎯 MOD MIXER — ALL MODS IN THE PICKER: typing \"null star\" in the mod picker now finds Neutron Star and Molecular Fission — the search looks at the mod name, what the mod does, and which Warframe it is for, not just the name. A new \"Show all mods\" switch shows every mod for your item type, including other Warframes' augments (each one is marked with its Warframe, like \"Nova only\"). A mod that won't fit on your Warframe is still shown so you can see it and remove it, but it adds nothing to the damage, elements or capacity numbers, and the build says so in plain words.",
   "📱 MIXER NOTE: companion mods still aren't offered — the mixer has no companion picker yet. That's the next step, not this version.",
   "🎯 MOD MIXER — ELEMENTAL MODS, EASY TO FIND: the mod picker has an 'Elemental only' switch that shows just the mods carrying an element — Hellfire, Cryo Rounds, Stormbringer, Fever Strike and the rest — and it works with the search box and compat filter together. With the switch on, every elemental mod shows at once; with it off, the list now has a 'Show more' button instead of stopping at 120. Elemental damage is still marked approximate, and the damage gauge, elements, capacity rules and set bonuses are untouched.",
